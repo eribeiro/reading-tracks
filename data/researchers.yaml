@@ -62,6 +62,16 @@ researchers:
     paper_ids:
       - lifted-curls-2023
       - curly-cue-2024
+  - id: andreas-weber
+    name: Andreas Weber
+    areas:
+      - Rendering
+      - Hair Simulation
+    topics:
+      - hair rendering
+      - multiple scattering
+    paper_ids:
+      - dual-scattering-hair-2008
   - id: andrew-moffat
     name: Andrew Moffat
     areas:
@@ -86,6 +96,17 @@ researchers:
       - hybrid particle-grid
     paper_ids:
       - affine-particle-in-cell-2015
+  - id: anka-he-chen
+    name: Anka He Chen
+    areas:
+      - Physically Based Animation
+      - Real-Time Graphics
+    topics:
+      - implicit integration
+      - GPU solvers
+      - elastic bodies
+    paper_ids:
+      - vertex-block-descent-2024
   - id: arnaud-lazarus
     name: Arnaud Lazarus
     areas:
@@ -98,6 +119,16 @@ researchers:
       - stick-slip friction
     paper_ids:
       - physical-validation-simulators-2021
+  - id: arno-zinke
+    name: Arno Zinke
+    areas:
+      - Rendering
+      - Hair Simulation
+    topics:
+      - hair rendering
+      - fiber scattering
+    paper_ids:
+      - dual-scattering-hair-2008
   - id: basile-audoly
     name: Basile Audoly
     areas:
@@ -164,6 +195,29 @@ researchers:
       - sag-free-hair-initialization-2023
       - physically-guided-hair-interpolation-2024
       - stable-cosserat-rods-2025
+      - practical-gi-hair-rendering-2007
+      - deep-opacity-maps-2008
+      - dual-scattering-hair-2008
+      - hair-meshes-2009
+      - real-time-hair-mesh-simulation-2016
+      - sparse-volume-gpu-fluids-2018
+      - narrow-range-filter-fluid-rendering-2018
+      - sag-free-deformable-initialization-2022
+      - particle-merging-splitting-2022
+      - vertex-block-descent-2024
+      - hair-mesh-rendering-2024
+      - augmented-vertex-block-descent-2025
+      - implicit-position-based-fluids-2025
+  - id: chakrit-watcharopas
+    name: Chakrit Watcharopas
+    areas:
+      - Fluid Simulation
+      - Physically Based Animation
+    topics:
+      - particle methods
+      - collision handling
+    paper_ids:
+      - particle-merging-splitting-2022
   - id: chenfanfu-jiang
     name: Chenfanfu Jiang
     areas:
@@ -201,6 +255,19 @@ researchers:
       - machine learning
     paper_ids:
       - fluid-simulation-survey-2024
+  - id: chris-giles
+    name: Chris Giles
+    areas:
+      - Physically Based Animation
+      - Fluid Simulation
+      - Real-Time Graphics
+    topics:
+      - augmented Lagrangian
+      - rigid bodies
+      - real-time solvers
+    paper_ids:
+      - augmented-vertex-block-descent-2025
+      - implicit-position-based-fluids-2025
   - id: chris-wojtan
     name: Chris Wojtan
     areas:
@@ -237,6 +304,18 @@ researchers:
       - unified solvers
     paper_ids:
       - multiphysics-simulation-star-2025
+  - id: eisen-montalvo-ruiz
+    name: Eisen Montalvo-Ruiz
+    areas:
+      - Rendering
+      - Fluid Simulation
+      - Real-Time Graphics
+    topics:
+      - hair rendering
+      - particle fluids
+    paper_ids:
+      - hair-mesh-rendering-2024
+      - implicit-position-based-fluids-2025
   - id: eitan-grinspun
     name: Eitan Grinspun
     areas:
@@ -249,6 +328,31 @@ researchers:
       - Bishop frame
     paper_ids:
       - discrete-elastic-rods-2008
+  - id: elie-diaz
+    name: Elie Diaz
+    areas:
+      - Physically Based Animation
+      - Fluid Simulation
+      - Rendering
+      - Real-Time Graphics
+    topics:
+      - position based dynamics
+      - SPH
+      - hair rendering
+    paper_ids:
+      - hair-mesh-rendering-2024
+      - augmented-vertex-block-descent-2025
+      - implicit-position-based-fluids-2025
+  - id: ergun-akleman
+    name: Ergun Akleman
+    areas:
+      - Rendering
+      - Hair Simulation
+    topics:
+      - hair rendering
+      - global illumination
+    paper_ids:
+      - practical-gi-hair-rendering-2007
   - id: erik-reinhard
     name: Erik Reinhard
     areas:
@@ -322,6 +426,16 @@ researchers:
       - reduced coordinates
     paper_ids:
       - super-helices-2006
+  - id: gaurav-bhokare
+    name: Gaurav Bhokare
+    areas:
+      - Rendering
+      - Real-Time Graphics
+    topics:
+      - hair rendering
+      - hair meshes
+    paper_ids:
+      - hair-mesh-rendering-2024
   - id: gilles-daviet
     name: Gilles Daviet
     areas:
@@ -437,6 +551,8 @@ researchers:
       - sag-free-hair-initialization-2023
       - physically-guided-hair-interpolation-2024
       - stable-cosserat-rods-2025
+      - sag-free-deformable-initialization-2022
+      - implicit-position-based-fluids-2025
   - id: jerry-o-talton
     name: Jerry O. Talton
     areas:
@@ -520,6 +636,20 @@ researchers:
       - visual effects
     paper_ids:
       - loki-2022
+  - id: john-keyser
+    name: John Keyser
+    areas:
+      - Rendering
+      - Hair Simulation
+    topics:
+      - hair rendering
+      - hair modeling
+      - shadows
+    paper_ids:
+      - practical-gi-hair-rendering-2007
+      - deep-opacity-maps-2008
+      - dual-scattering-hair-2008
+      - hair-meshes-2009
   - id: jos-stam
     name: Jos Stam
     areas:
@@ -546,6 +676,16 @@ researchers:
       - hybrid particle-grid
     paper_ids:
       - affine-particle-in-cell-2015
+  - id: joshua-a-levine
+    name: Joshua A. Levine
+    areas:
+      - Fluid Simulation
+      - Physically Based Animation
+    topics:
+      - particle methods
+      - geometric computing
+    paper_ids:
+      - particle-merging-splitting-2022
   - id: kui-wu
     name: Kui Wu
     areas:
@@ -562,6 +702,9 @@ researchers:
       - sag-free-hair-initialization-2023
       - physically-guided-hair-interpolation-2024
       - stable-cosserat-rods-2025
+      - real-time-hair-mesh-simulation-2016
+      - sparse-volume-gpu-fluids-2018
+      - sag-free-deformable-initialization-2022
   - id: landon-boyd
     name: Landon Boyd
     areas:
@@ -697,6 +840,22 @@ researchers:
       - interface tracking
     paper_ids:
       - multiple-fluids-star-2018
+  - id: nghia-truong
+    name: Nghia Truong
+    areas:
+      - Fluid Simulation
+      - Physically Based Animation
+      - Rendering
+    topics:
+      - particle fluids
+      - GPU simulation
+      - screen-space rendering
+      - sag-free initialization
+    paper_ids:
+      - sparse-volume-gpu-fluids-2018
+      - narrow-range-filter-fluid-rendering-2018
+      - sag-free-deformable-initialization-2022
+      - particle-merging-splitting-2022
   - id: nick-foster
     name: Nick Foster
     areas:
@@ -758,6 +917,17 @@ researchers:
       - motion capture
     paper_ids:
       - fluid-articulated-bodies-2010
+  - id: rama-hoetzlein
+    name: Rama Hoetzlein
+    areas:
+      - Fluid Simulation
+      - Real-Time Graphics
+    topics:
+      - sparse volumes
+      - GVDB
+      - GPU simulation
+    paper_ids:
+      - sparse-volume-gpu-fluids-2018
   - id: raphael-charrondiere
     name: Raphaël Charrondière
     areas:
@@ -783,6 +953,16 @@ researchers:
     paper_ids:
       - animating-sand-fluid-2005
       - multiflip-2012
+  - id: robert-m-kirby
+    name: Robert M. Kirby
+    areas:
+      - Fluid Simulation
+      - Physically Based Animation
+    topics:
+      - particle methods
+      - scientific computing
+    paper_ids:
+      - particle-merging-splitting-2022
   - id: ronald-fedkiw
     name: Ronald Fedkiw
     areas:
@@ -798,6 +978,16 @@ researchers:
       - practical-animation-liquids-2001
       - visual-simulation-smoke-2001
       - two-way-coupled-sph-pls-2008
+  - id: scott-schaefer
+    name: Scott Schaefer
+    areas:
+      - Hair Simulation
+      - Rendering
+    topics:
+      - hair modeling
+      - geometric modeling
+    paper_ids:
+      - hair-meshes-2009
   - id: sean-flynn
     name: Sean Flynn
     areas:
@@ -1033,6 +1223,7 @@ researchers:
       - unified solvers
     paper_ids:
       - multiphysics-simulation-star-2025
+      - vertex-block-descent-2024
   - id: yongning-zhu
     name: Yongning Zhu
     areas:
@@ -1060,3 +1251,12 @@ researchers:
     paper_ids:
       - sag-free-hair-initialization-2023
       - physically-guided-hair-interpolation-2024
+  - id: ziheng-liu
+    name: Ziheng Liu
+    areas:
+      - Physically Based Animation
+    topics:
+      - implicit integration
+      - GPU solvers
+    paper_ids:
+      - vertex-block-descent-2024

@@ -1,6 +1,6 @@
 # ReadingTracks
 
-> Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club. A hand-curated catalog of 25 papers grouped into 6 reading tracks, with 23 'read A before B' edges.
+> Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club. A hand-curated catalog of 38 papers grouped into 8 reading tracks, with 34 'read A before B' edges.
 
 The catalog's value is its curation: which papers belong together and what to read first. Edges are conceptual reading-order hints, not a citation graph. Prefer the structured data below over scraping the HTML page.
 
@@ -23,12 +23,16 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Two-Way Coupled SPH and Particle Level Set Fluid Simulation (2008)](https://doi.org/10.1109/TVCG.2008.37): Couples a grid-based particle level set liquid with SPH so that diffuse spray and foam below grid resolution can exchange mass and momentum with the bulk fluid.
 - [Real-time Fluid Simulation Using Discrete Sine/Cosine Transforms (2009)](https://doi.org/10.1145/1507149.1507165): Replaces the FFT in Stam-style spectral solvers with sine and cosine transforms so that real-time fluids can respect fixed walls instead of periodic boundaries.
 - [Fluid Simulation with Articulated Bodies (2010)](https://doi.org/10.1109/TVCG.2009.66): Two-way couples a grid fluid with articulated characters driven by motion capture, producing swimming motion that responds plausibly to the surrounding water.
+- [Fast Fluid Simulations with Sparse Volumes on the GPU (2018)](https://doi.org/10.1111/cgf.13350): Runs a FLIP liquid solver entirely on the GPU over a VDB-style sparse volume (NVIDIA GVDB) with a matrix-free pressure solve, showing how sparse grids make large fluid domains affordable.
 
 ### Hair And Elastic Rods
 
 - [Super-Helices for Predicting the Dynamics of Natural Hair (2006)](https://doi.org/10.1145/1141911.1142012): Models each strand as a chain of piecewise-helical Kirchhoff rod elements and compares simulated curly and straight hair against measured physical behavior.
 - [Discrete Elastic Rods (2008)](https://doi.org/10.1145/1360612.1360662): Derives bending and twisting energies for a discrete centerline with a reduced material frame, giving the mechanics most later strand and hair simulators build on.
+- [Hair Meshes (2009)](https://doi.org/10.1145/1618452.1618512): Models a hairstyle as a coarse polygonal mesh of hair volume from which strands are generated, turning hairstyling into familiar polygonal modeling and setting up the later hair-mesh simulation and rendering work.
+- [Real-Time Hair Mesh Simulation (2016)](https://doi.org/10.1145/2856400.2856412): Simulates the coarse hair-mesh volume instead of individual strands and regenerates strands from it, giving full hairstyles real-time dynamics and collisions.
 - [Physical Validation of Simulators in Computer Graphics (2021)](https://doi.org/10.1145/3450626.3459931): Proposes small mechanical benchmarks, including cantilever bending, bend-twist coupling, lateral buckling, and stick-slip friction, for checking whether graphics simulators reproduce real physics.
+- [A General Two-Stage Initialization for Sag-Free Deformable Simulations (2022)](https://doi.org/10.1145/3528223.3530165): Solves for rest shapes and material parameters so a deformable object stays in its modeled pose under gravity, the general framework that the later sag-free hair initialization specializes.
 - [Interactive Hair Simulation on the GPU Using ADMM (2023)](https://doi.org/10.1145/3588432.3591551): Uses an ADMM solver to simulate many interacting strands on the GPU at interactive rates, validating the approach on controlled physical examples before scaling to full hairstyles.
 - [Lifted Curls: A Model for Tightly Coiled Hair Simulation (2023)](https://doi.org/10.1145/3606920): Separates a tightly coiled strand into a smooth base curve and a lifted curl, so coils survive compression, stretching, and perturbation where standard rod models fail.
 - [Sag-Free Initialization for Strand-Based Hybrid Hair Simulation (2023)](https://doi.org/10.1145/3592143): Computes rest shapes and forces so that a hybrid strand-and-grid hair model starts in static equilibrium under gravity instead of sagging when simulation begins.
@@ -36,11 +40,20 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Real-time Physically Guided Hair Interpolation (2024)](https://doi.org/10.1145/3658176): Interpolates rendered strands from a small set of simulated guide hairs using physically motivated deformation, avoiding the artifacts of purely geometric interpolation in real-time hair.
 - [Stable Cosserat Rods (2025)](https://doi.org/10.1145/3721238.3730618): Identifies the instability of earlier Cosserat rod formulations and introduces a stable alternative, evaluated with controlled convergence and performance experiments on challenging rod configurations.
 
+### Hair Rendering
+
+- [Practical Global Illumination for Hair Rendering (2007)](https://doi.org/10.1109/PG.2007.53): Approximates indirect illumination inside a hair volume cheaply enough for practical use, an early step toward the multiple-scattering approximations that later made hair rendering interactive.
+- [Deep Opacity Maps (2008)](https://doi.org/10.1111/j.1467-8659.2008.01165.x): Aligns opacity layers to the depth of the first occluder so a few GPU passes give smooth self-shadowing for hair and other semi-transparent volumes.
+- [Dual Scattering Approximation for Fast Multiple Scattering in Hair (2008)](https://doi.org/10.1145/1360612.1360631): Splits multiple scattering in hair into a global transmittance term and a local back-scattering term, reproducing path-traced appearance of light-colored hair at interactive rates.
+- [Hair Meshes (2009)](https://doi.org/10.1145/1618452.1618512): Models a hairstyle as a coarse polygonal mesh of hair volume from which strands are generated, turning hairstyling into familiar polygonal modeling and setting up the later hair-mesh simulation and rendering work.
+- [Real-Time Hair Rendering with Hair Meshes (2024)](https://doi.org/10.1145/3641519.3657521): Generates and renders strands directly from a hair mesh on the GPU each frame, so full strand-based hair can be drawn in real time without storing every strand.
+
 ### Hybrid Particle Grid Methods
 
 - [Animating Sand as a Fluid (2005)](https://doi.org/10.1145/1073204.1073298): Reintroduces PIC/FLIP to graphics as a low-dissipation alternative to semi-Lagrangian advection and uses it to model sand as a frictional continuum.
 - [MultiFLIP for Energetic Two-Phase Fluid Simulation (2012)](https://doi.org/10.1145/2159516.2159522): Extends FLIP to simulate air and water together, capturing energetic effects such as bubbles, glugging, and splashes that single-phase liquid solvers lose.
 - [The Affine Particle-in-Cell Method (2015)](https://doi.org/10.1145/2766996): Gives each particle a local affine velocity field so particle-grid transfers conserve angular momentum, removing PIC's dissipation without FLIP's noise.
+- [Fast Fluid Simulations with Sparse Volumes on the GPU (2018)](https://doi.org/10.1111/cgf.13350): Runs a FLIP liquid solver entirely on the GPU over a VDB-style sparse volume (NVIDIA GVDB) with a matrix-free pressure solve, showing how sparse grids make large fluid domains affordable.
 - [Loki: A Unified Multiphysics Simulation Framework for Production (2022)](https://doi.org/10.1145/3528223.3530058): Describes a production framework that couples fluids, solids, cloth, hair, and other materials under one design, with an account of the engineering decisions behind feature-film simulation.
 
 ### Multiphase And Multiphysics
@@ -58,12 +71,21 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Screen Space Meshes (2007)](https://matthias-research.github.io/pages/publications/screenSpaceMeshes.pdf): Reconstructs and renders the surface of a particle fluid as a 2D triangle mesh built from a screen-space depth map, avoiding the cost of marching cubes over a 3D grid.
 - [Two-Way Coupled SPH and Particle Level Set Fluid Simulation (2008)](https://doi.org/10.1109/TVCG.2008.37): Couples a grid-based particle level set liquid with SPH so that diffuse spray and foam below grid resolution can exchange mass and momentum with the bulk fluid.
 - [Position Based Fluids (2013)](https://doi.org/10.1145/2461912.2461984): Enforces SPH density constraints inside a position based dynamics solver, allowing large time steps and stable incompressible liquids at real-time rates.
+- [A Narrow-Range Filter for Screen-Space Fluid Rendering (2018)](https://doi.org/10.1145/3203201): Filters the screen-space depth of a particle fluid only within a narrow depth range, smoothing the liquid surface without blurring across silhouettes, at a small fraction of the cost of mesh reconstruction.
+- [Particle Merging-and-Splitting (2022)](https://doi.org/10.1109/TVCG.2021.3093776): Resolves particle collisions by temporarily merging colliding particles and splitting them afterward, a robust way to couple otherwise incompatible particle solvers such as fluids and solids.
+- [Implicit Position-Based Fluids (2025)](https://doi.org/10.1145/3757377.3764005): Recasts incompressible SPH as minimizing a variational energy with a second-order implicit descent step, staying stable at very large time steps where position-based and pressure-projection SPH solvers struggle.
 
 ### Simulation Surveys
 
 - [Visual Simulation of Multiple Fluids in Computer Graphics: A State-of-the-Art Report (2018)](https://doi.org/10.1007/s11390-018-1829-0): Organizes the graphics literature on immiscible, miscible, and multi-material fluid simulation by method and interface representation, with clear pointers to the open problems.
 - [Physics-based Fluid Simulation in Computer Graphics: Survey, Research Trends, and Challenges (2024)](https://doi.org/10.1007/s41095-023-0368-y): A broad recent survey of Eulerian, Lagrangian, hybrid, and learning-based fluid simulation in graphics, useful for placing any individual method in the wider landscape.
 - [Multiphysics Simulation Methods in Computer Graphics (2025)](https://doi.org/10.1111/cgf.70082): A Eurographics state-of-the-art report on coupling fluids, solids, and other phenomena in graphics, comparing unified and partitioned approaches to multiphysics simulation.
+
+### Variational Implicit Solvers
+
+- [Vertex Block Descent (2024)](https://doi.org/10.1145/3658179): Minimizes the variational form of implicit Euler one vertex at a time with local Newton steps, giving an unconditionally stable, highly parallel solver whose iteration count can be capped to a fixed budget.
+- [Augmented Vertex Block Descent (2025)](https://doi.org/10.1145/3731195): Adds an augmented Lagrangian to Vertex Block Descent so infinitely stiff constraints and extreme stiffness ratios converge, enabling stable stacking, friction, and joints in real time.
+- [Implicit Position-Based Fluids (2025)](https://doi.org/10.1145/3757377.3764005): Recasts incompressible SPH as minimizing a variational energy with a second-order implicit descent step, staying stable at very large time steps where position-based and pressure-projection SPH solvers struggle.
 
 ## Optional
 

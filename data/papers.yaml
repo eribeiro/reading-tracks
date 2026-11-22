@@ -9,16 +9,21 @@ lineages:
     - two-way-coupled-sph-pls-2008
     - fluid-dst-dct-2009
     - fluid-articulated-bodies-2010
+    - sparse-volume-gpu-fluids-2018
   particle-based-fluids:
     - smoothed-particles-1996
     - screen-space-meshes-2007
     - two-way-coupled-sph-pls-2008
     - position-based-fluids-2013
+    - narrow-range-filter-fluid-rendering-2018
+    - particle-merging-splitting-2022
+    - implicit-position-based-fluids-2025
   hybrid-particle-grid-methods:
     - animating-sand-fluid-2005
     - multiflip-2012
     - affine-particle-in-cell-2015
     - loki-2022
+    - sparse-volume-gpu-fluids-2018
   multiphase-and-multiphysics:
     - two-way-coupled-sph-pls-2008
     - fluid-articulated-bodies-2010
@@ -40,6 +45,19 @@ lineages:
     - physically-guided-hair-interpolation-2024
     - curly-cue-2024
     - stable-cosserat-rods-2025
+    - hair-meshes-2009
+    - real-time-hair-mesh-simulation-2016
+    - sag-free-deformable-initialization-2022
+  hair-rendering:
+    - practical-gi-hair-rendering-2007
+    - deep-opacity-maps-2008
+    - dual-scattering-hair-2008
+    - hair-meshes-2009
+    - hair-mesh-rendering-2024
+  variational-implicit-solvers:
+    - vertex-block-descent-2024
+    - augmented-vertex-block-descent-2025
+    - implicit-position-based-fluids-2025
 papers:
   - id: smoothed-particles-1996
     title: 'Smoothed Particles: A New Paradigm for Animating Highly Deformable Bodies'
@@ -225,6 +243,32 @@ papers:
       paper: https://matthias-research.github.io/pages/publications/screenSpaceMeshes.pdf
     predecessors: []
     successors: []
+  - id: practical-gi-hair-rendering-2007
+    title: Practical Global Illumination for Hair Rendering
+    year: 2007
+    authors:
+      - Cem Yuksel
+      - Ergun Akleman
+      - John Keyser
+    venue: Pacific Graphics
+    areas:
+      - Rendering
+      - Hair Simulation
+    tags:
+      - hair rendering
+      - global illumination
+      - multiple scattering
+      - shadows
+    type: classic
+    lineages:
+      - hair-rendering
+    why_read: Approximates indirect illumination inside a hair volume cheaply enough for practical use, an early step toward the multiple-scattering approximations that later made hair rendering interactive.
+    difficulty: intermediate
+    reading_time_minutes: 30
+    links:
+      paper: https://doi.org/10.1109/PG.2007.53
+    predecessors: []
+    successors: []
   - id: discrete-elastic-rods-2008
     title: Discrete Elastic Rods
     year: 2008
@@ -287,6 +331,62 @@ papers:
       - smoothed-particles-1996
       - practical-animation-liquids-2001
     successors: []
+  - id: deep-opacity-maps-2008
+    title: Deep Opacity Maps
+    year: 2008
+    authors:
+      - Cem Yuksel
+      - John Keyser
+    venue: CGF
+    areas:
+      - Rendering
+      - Real-Time Graphics
+      - Hair Simulation
+    tags:
+      - shadows
+      - opacity maps
+      - hair rendering
+      - GPU
+    type: classic
+    lineages:
+      - hair-rendering
+    why_read: Aligns opacity layers to the depth of the first occluder so a few GPU passes give smooth self-shadowing for hair and other semi-transparent volumes.
+    difficulty: introductory
+    reading_time_minutes: 30
+    links:
+      paper: https://doi.org/10.1111/j.1467-8659.2008.01165.x
+    predecessors: []
+    successors: []
+  - id: dual-scattering-hair-2008
+    title: Dual Scattering Approximation for Fast Multiple Scattering in Hair
+    year: 2008
+    authors:
+      - Arno Zinke
+      - Cem Yuksel
+      - Andreas Weber
+      - John Keyser
+    venue: ACM TOG
+    areas:
+      - Rendering
+      - Real-Time Graphics
+      - Hair Simulation
+    tags:
+      - hair rendering
+      - multiple scattering
+      - fiber BSDF
+      - real-time
+    type: classic
+    lineages:
+      - hair-rendering
+    why_read: Splits multiple scattering in hair into a global transmittance term and a local back-scattering term, reproducing path-traced appearance of light-colored hair at interactive rates.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/1360612.1360631
+    predecessors:
+      - practical-gi-hair-rendering-2007
+      - deep-opacity-maps-2008
+    successors: []
   - id: fluid-dst-dct-2009
     title: Real-time Fluid Simulation Using Discrete Sine/Cosine Transforms
     year: 2009
@@ -312,6 +412,33 @@ papers:
       paper: https://doi.org/10.1145/1507149.1507165
     predecessors:
       - stable-fluids-1999
+    successors: []
+  - id: hair-meshes-2009
+    title: Hair Meshes
+    year: 2009
+    authors:
+      - Cem Yuksel
+      - Scott Schaefer
+      - John Keyser
+    venue: ACM TOG
+    areas:
+      - Hair Simulation
+      - Rendering
+    tags:
+      - hair modeling
+      - hair meshes
+      - strand generation
+      - interactive tools
+    type: classic
+    lineages:
+      - hair-rendering
+      - hair-and-elastic-rods
+    why_read: Models a hairstyle as a coarse polygonal mesh of hair volume from which strands are generated, turning hairstyling into familiar polygonal modeling and setting up the later hair-mesh simulation and rendering work.
+    difficulty: introductory
+    reading_time_minutes: 40
+    links:
+      paper: https://doi.org/10.1145/1618452.1618512
+    predecessors: []
     successors: []
   - id: fluid-articulated-bodies-2010
     title: Fluid Simulation with Articulated Bodies
@@ -426,6 +553,33 @@ papers:
     predecessors:
       - animating-sand-fluid-2005
     successors: []
+  - id: real-time-hair-mesh-simulation-2016
+    title: Real-Time Hair Mesh Simulation
+    year: 2016
+    authors:
+      - Kui Wu
+      - Cem Yuksel
+    venue: I3D
+    areas:
+      - Hair Simulation
+      - Physically Based Animation
+      - Real-Time Graphics
+    tags:
+      - hair meshes
+      - real-time
+      - volume simulation
+      - collisions
+    type: essential
+    lineages:
+      - hair-and-elastic-rods
+    why_read: Simulates the coarse hair-mesh volume instead of individual strands and regenerates strands from it, giving full hairstyles real-time dynamics and collisions.
+    difficulty: intermediate
+    reading_time_minutes: 40
+    links:
+      paper: https://doi.org/10.1145/2856400.2856412
+    predecessors:
+      - hair-meshes-2009
+    successors: []
   - id: multiple-fluids-star-2018
     title: 'Visual Simulation of Multiple Fluids in Computer Graphics: A State-of-the-Art Report'
     year: 2018
@@ -455,6 +609,63 @@ papers:
     links:
       paper: https://doi.org/10.1007/s11390-018-1829-0
     predecessors: []
+    successors: []
+  - id: sparse-volume-gpu-fluids-2018
+    title: Fast Fluid Simulations with Sparse Volumes on the GPU
+    year: 2018
+    authors:
+      - Kui Wu
+      - Nghia Truong
+      - Cem Yuksel
+      - Rama Hoetzlein
+    venue: CGF
+    areas:
+      - Fluid Simulation
+      - Real-Time Graphics
+    tags:
+      - FLIP
+      - sparse grids
+      - GVDB
+      - GPU
+      - conjugate gradient
+    type: essential
+    lineages:
+      - grid-based-fluids
+      - hybrid-particle-grid-methods
+    why_read: Runs a FLIP liquid solver entirely on the GPU over a VDB-style sparse volume (NVIDIA GVDB) with a matrix-free pressure solve, showing how sparse grids make large fluid domains affordable.
+    difficulty: intermediate
+    reading_time_minutes: 45
+    links:
+      paper: https://doi.org/10.1111/cgf.13350
+    predecessors:
+      - animating-sand-fluid-2005
+    successors: []
+  - id: narrow-range-filter-fluid-rendering-2018
+    title: A Narrow-Range Filter for Screen-Space Fluid Rendering
+    year: 2018
+    authors:
+      - Nghia Truong
+      - Cem Yuksel
+    venue: I3D
+    areas:
+      - Rendering
+      - Fluid Simulation
+      - Real-Time Graphics
+    tags:
+      - screen-space rendering
+      - depth filtering
+      - particle fluids
+      - surface reconstruction
+    type: essential
+    lineages:
+      - particle-based-fluids
+    why_read: Filters the screen-space depth of a particle fluid only within a narrow depth range, smoothing the liquid surface without blurring across silhouettes, at a small fraction of the cost of mesh reconstruction.
+    difficulty: introductory
+    reading_time_minutes: 30
+    links:
+      paper: https://doi.org/10.1145/3203201
+    predecessors:
+      - screen-space-meshes-2007
     successors: []
   - id: physical-validation-simulators-2021
     title: Physical Validation of Simulators in Computer Graphics
@@ -522,6 +733,62 @@ papers:
     predecessors:
       - affine-particle-in-cell-2015
     successors: []
+  - id: sag-free-deformable-initialization-2022
+    title: A General Two-Stage Initialization for Sag-Free Deformable Simulations
+    year: 2022
+    authors:
+      - Jerry Hsu
+      - Nghia Truong
+      - Cem Yuksel
+      - Kui Wu
+    venue: ACM TOG
+    areas:
+      - Physically Based Animation
+      - Hair Simulation
+    tags:
+      - sag-free initialization
+      - rest shape
+      - static equilibrium
+      - deformables
+    type: current
+    lineages:
+      - hair-and-elastic-rods
+    why_read: Solves for rest shapes and material parameters so a deformable object stays in its modeled pose under gravity, the general framework that the later sag-free hair initialization specializes.
+    difficulty: advanced
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1145/3528223.3530165
+    predecessors: []
+    successors: []
+  - id: particle-merging-splitting-2022
+    title: Particle Merging-and-Splitting
+    year: 2022
+    authors:
+      - Nghia Truong
+      - Cem Yuksel
+      - Chakrit Watcharopas
+      - Joshua A. Levine
+      - Robert M. Kirby
+    venue: TVCG
+    areas:
+      - Fluid Simulation
+      - Physically Based Animation
+    tags:
+      - particle methods
+      - collision handling
+      - solver coupling
+      - solid-fluid interaction
+    type: current
+    lineages:
+      - particle-based-fluids
+    why_read: Resolves particle collisions by temporarily merging colliding particles and splitting them afterward, a robust way to couple otherwise incompatible particle solvers such as fluids and solids.
+    difficulty: intermediate
+    reading_time_minutes: 45
+    links:
+      paper: https://doi.org/10.1109/TVCG.2021.3093776
+    predecessors:
+      - smoothed-particles-1996
+    successors: []
   - id: sag-free-hair-initialization-2023
     title: Sag-Free Initialization for Strand-Based Hybrid Hair Simulation
     year: 2023
@@ -550,6 +817,7 @@ papers:
     links:
       paper: https://doi.org/10.1145/3592143
     predecessors:
+      - sag-free-deformable-initialization-2022
       - discrete-elastic-rods-2008
     successors: []
   - id: admm-hair-simulation-gpu-2023
@@ -700,6 +968,64 @@ papers:
     predecessors:
       - multiple-fluids-star-2018
     successors: []
+  - id: vertex-block-descent-2024
+    title: Vertex Block Descent
+    year: 2024
+    authors:
+      - Anka He Chen
+      - Ziheng Liu
+      - Yin Yang
+      - Cem Yuksel
+    venue: ACM TOG
+    areas:
+      - Physically Based Animation
+      - Real-Time Graphics
+    tags:
+      - implicit Euler
+      - block coordinate descent
+      - Gauss-Seidel
+      - GPU
+      - elastic bodies
+    type: current
+    lineages:
+      - variational-implicit-solvers
+    why_read: Minimizes the variational form of implicit Euler one vertex at a time with local Newton steps, giving an unconditionally stable, highly parallel solver whose iteration count can be capped to a fixed budget.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/3658179
+    predecessors: []
+    successors: []
+  - id: hair-mesh-rendering-2024
+    title: Real-Time Hair Rendering with Hair Meshes
+    year: 2024
+    authors:
+      - Gaurav Bhokare
+      - Eisen Montalvo-Ruiz
+      - Elie Diaz
+      - Cem Yuksel
+    venue: SIGGRAPH
+    areas:
+      - Rendering
+      - Real-Time Graphics
+      - Hair Simulation
+    tags:
+      - hair meshes
+      - real-time rendering
+      - strand generation
+      - GPU
+    type: current
+    lineages:
+      - hair-rendering
+    why_read: Generates and renders strands directly from a hair mesh on the GPU each frame, so full strand-based hair can be drawn in real time without storing every strand.
+    difficulty: intermediate
+    reading_time_minutes: 40
+    links:
+      paper: https://doi.org/10.1145/3641519.3657521
+    predecessors:
+      - hair-meshes-2009
+      - real-time-hair-mesh-simulation-2016
+    successors: []
   - id: multiphysics-simulation-star-2025
     title: Multiphysics Simulation Methods in Computer Graphics
     year: 2025
@@ -758,4 +1084,62 @@ papers:
       paper: https://doi.org/10.1145/3721238.3730618
     predecessors:
       - physical-validation-simulators-2021
+    successors: []
+  - id: augmented-vertex-block-descent-2025
+    title: Augmented Vertex Block Descent
+    year: 2025
+    authors:
+      - Chris Giles
+      - Elie Diaz
+      - Cem Yuksel
+    venue: ACM TOG
+    areas:
+      - Physically Based Animation
+      - Real-Time Graphics
+    tags:
+      - augmented Lagrangian
+      - hard constraints
+      - rigid bodies
+      - joints
+      - GPU
+    type: current
+    lineages:
+      - variational-implicit-solvers
+    why_read: Adds an augmented Lagrangian to Vertex Block Descent so infinitely stiff constraints and extreme stiffness ratios converge, enabling stable stacking, friction, and joints in real time.
+    difficulty: advanced
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1145/3731195
+    predecessors:
+      - vertex-block-descent-2024
+    successors: []
+  - id: implicit-position-based-fluids-2025
+    title: Implicit Position-Based Fluids
+    year: 2025
+    authors:
+      - Elie Diaz
+      - Jerry Hsu
+      - Eisen Montalvo-Ruiz
+      - Chris Giles
+      - Cem Yuksel
+    venue: SIGGRAPH Asia
+    areas:
+      - Fluid Simulation
+      - Real-Time Graphics
+    tags:
+      - SPH
+      - incompressibility
+      - variational integration
+      - large time steps
+    type: current
+    lineages:
+      - particle-based-fluids
+      - variational-implicit-solvers
+    why_read: Recasts incompressible SPH as minimizing a variational energy with a second-order implicit descent step, staying stable at very large time steps where position-based and pressure-projection SPH solvers struggle.
+    difficulty: advanced
+    reading_time_minutes: 45
+    links:
+      paper: https://doi.org/10.1145/3757377.3764005
+    predecessors:
+      - position-based-fluids-2013
     successors: []
