@@ -8,6 +8,7 @@ venues:
   - Hair Simulation
   - Rendering
   - Real-Time Graphics
+  - Geometry Processing
   tier: flagship
 - id: siggraph-asia
   name: ACM SIGGRAPH Asia
@@ -28,6 +29,7 @@ venues:
   - Hair Simulation
   - Rendering
   - Real-Time Graphics
+  - Geometry Processing
   tier: flagship-journal
 - id: sca
   name: ACM SIGGRAPH / Eurographics Symposium on Computer Animation
@@ -51,6 +53,7 @@ venues:
   - Fluid Simulation
   - Rendering
   - Real-Time Graphics
+  - Geometry Processing
   tier: major-journal
 - id: tvcg
   name: IEEE Transactions on Visualization and Computer Graphics
@@ -85,6 +88,18 @@ venues:
   areas:
   - Fluid Simulation
   - Rendering
+  tier: journal
+- id: cvpr
+  name: IEEE/CVF Conference on Computer Vision and Pattern Recognition
+  organization: IEEE / CVF
+  areas:
+  - Geometry Processing
+  tier: flagship
+- id: pnas
+  name: Proceedings of the National Academy of Sciences
+  organization: National Academy of Sciences
+  areas:
+  - Geometry Processing
   tier: journal
 - id: arxiv
   name: arXiv preprint server

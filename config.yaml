@@ -2,7 +2,7 @@ schema_version: 5
 
 site:
   title: ReadingTracks
-  tagline: Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club.
+  tagline: Papers, researchers, venues, and reading tracks for a computer graphics, physics-based simulation, and geometry processing reading club.
   author_name: Edward Ribeiro
   author_url: https://github.com/eribeiro
   footer: Data kept in YAML and statically loaded in the browser.
@@ -15,6 +15,7 @@ areas:
   - Hair Simulation
   - Rendering
   - Real-Time Graphics
+  - Geometry Processing
 
 # Eras group papers into readable historical buckets, derived from `year` at
 # render time (see app.js). Ranges are inclusive; omit `start`/`end` to leave

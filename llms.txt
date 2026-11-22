@@ -1,6 +1,6 @@
 # ReadingTracks
 
-> Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club. A hand-curated catalog of 38 papers grouped into 8 reading tracks, with 34 'read A before B' edges.
+> Papers, researchers, venues, and reading tracks for a computer graphics, physics-based simulation, and geometry processing reading club. A hand-curated catalog of 62 papers grouped into 9 reading tracks, with 53 'read A before B' edges.
 
 The catalog's value is its curation: which papers belong together and what to read first. Edges are conceptual reading-order hints, not a citation graph. Prefer the structured data below over scraping the HTML page.
 
@@ -13,6 +13,33 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Site](https://eribeiro.github.io/reading-tracks/): interactive browser with filters and the Tracks view
 
 ## Tracks
+
+### Energy Based Surface Correspondence
+
+- [Multiresolution Analysis of Arbitrary Meshes (1995)](https://doi.org/10.1145/218380.218440): Parameterizes mesh patches over a base domain with discrete harmonic maps, the first widely used appearance of the Dirichlet energy as a mapping objective in geometry processing.
+- [Least Squares Conformal Maps for Automatic Texture Atlas Generation (2002)](https://doi.org/10.1145/566654.566590): Minimizes the squared violation of the discrete Cauchy-Riemann equations with a free boundary, the standard least-squares conformal energy that later mapping methods build on.
+- [Inter-Surface Mapping (2004)](https://doi.org/10.1145/1015706.1015812): Computes a map between two surfaces through a common base domain while minimizing a symmetric stretch energy that penalizes distortion of both the map and its inverse.
+- [Generalized Multidimensional Scaling: A Framework for Isometry-Invariant Partial Surface Matching (2006)](https://doi.org/10.1073/pnas.0508601103): Embeds one surface into another by minimizing a stress energy on geodesic distances, a computable relaxation of the Gromov-Hausdorff distance for isometry-invariant matching.
+- [Conformal Equivalence of Triangle Meshes (2008)](https://doi.org/10.1145/1360612.1360676): Reaches prescribed curvatures by minimizing a convex energy in per-vertex logarithmic scale factors, making discrete conformal equivalence a well-posed optimization.
+- [Blended Intrinsic Maps (2011)](https://doi.org/10.1145/2010324.1964974): Blends many candidate conformal (Möbius) maps with smooth weights chosen to keep local area distortion low, producing dense correspondences between nearly isometric shapes.
+- [Large-Scale Integer Linear Programming for Orientation Preserving 3D Shape Matching (2011)](https://doi.org/10.1111/j.1467-8659.2011.02021.x): Casts matching as finding a minimal thin-shell elastic surface in the product of the two meshes, solved as an integer linear program with geometric-consistency constraints.
+- [Functional Maps: A Flexible Representation of Maps Between Shapes (2012)](https://doi.org/10.1145/2185520.2185526): Represents a map as a linear operator between function spaces and solves a least-squares energy over descriptor constraints, regularized to commute with the Laplacian.
+- [Bijective Parameterization with Free Boundaries (2015)](https://doi.org/10.1145/2766947): Minimizes the symmetric Dirichlet energy with a boundary barrier and a foldover-free line search, the standard way to keep a distortion-minimizing map bijective.
+- [Hyperbolic Orbifold Tutte Embeddings (2016)](https://doi.org/10.1145/2980179.2982412): Maps both surfaces into a common hyperbolic orbifold with Tutte-style convex-combination embeddings and composes them, giving bijective maps that respect landmark constraints.
+- [Product Manifold Filter: Non-rigid Shape Correspondence via Kernel Density Estimation in the Product Space (2017)](https://doi.org/10.1109/CVPR.2017.707): Treats a correspondence as a surface in the product space and refines it with kernel density estimates, the same map-as-graph premise that the later minimal-surface work makes explicit.
+- [Variance-Minimizing Transport Plans for Inter-Surface Mapping (2017)](https://doi.org/10.1145/3072959.3073671): Computes an optimal transport plan between two surfaces and minimizes its spread, so the plan concentrates into a near-bijective inter-surface map without a common domain.
+- [Distortion-Minimizing Injective Maps Between Surfaces (2019)](https://doi.org/10.1145/3355089.3356519): Minimizes intrinsic distortion of a map between disk-topology surfaces by optimizing both surfaces into a shared planar domain over a mesh overlay, guaranteeing injectivity.
+- [Elastic Correspondence between Triangle Meshes (2019)](https://doi.org/10.1111/cgf.13624): Deforms the source toward the target while minimizing a rigid-motion-invariant thin-shell elastic energy, so the correspondence follows the cheapest physical deformation.
+- [Reversible Harmonic Maps between Discrete Surfaces (2019)](https://doi.org/10.1145/3202660): Minimizes the Dirichlet energy of forward and backward maps plus a term that makes them inverses, computing maps directly between meshes without an intermediate domain.
+- [ZoomOut: Spectral Upsampling for Efficient Shape Correspondence (2019)](https://doi.org/10.1145/3355089.3356524): Refines a small functional map by alternating with pointwise maps at growing spectral resolution, a simple iterative scheme that became a standard post-processing step.
+- [ENIGMA: Evolutionary Non-Isometric Geometry Matching (2020)](https://doi.org/10.1145/3386569.3392447): Searches over sparse landmark sets with a genetic algorithm, scoring each by the metric distortion of its dense extension, to match strongly non-isometric shapes.
+- [Inter-Surface Maps via Constant-Curvature Metrics (2020)](https://doi.org/10.1145/3386569.3392399): Extends distortion-minimizing inter-surface maps to closed surfaces of any genus by optimizing over constant-curvature metrics with geodesic interpolation.
+- [Discrete Conformal Equivalence of Polyhedral Surfaces (2021)](https://doi.org/10.1145/3450626.3459763): Minimizes the convex conformal energy of the 2008 conformal-equivalence paper on an intrinsic Delaunay triangulation that flips as it goes, yielding exact discrete conformal maps for any input mesh.
+- [Integer Coordinates for Intrinsic Geometry Processing (2021)](https://doi.org/10.1145/3478513.3480522): Tracks the correspondence between an intrinsic triangulation and its input mesh with integer normal coordinates; it minimizes no energy itself but is the machinery later map methods rely on.
+- [Compatible Intrinsic Triangulations (2022)](https://doi.org/10.1145/3528223.3530175): Builds a pair of corresponding intrinsic triangulations directly on both surfaces and optimizes their mapping distortion, avoiding any intermediate parameter domain.
+- [A Scalable Combinatorial Solver for Elastic Geometrically Consistent 3D Shape Matching (2022)](https://doi.org/10.1109/CVPR52688.2022.00052): Solves the product-space elastic matching formulation of Windheuser et al. at scale with a Lagrange dual and primal heuristics, giving geometrically consistent matches with optimality bounds.
+- [Surface Maps via Adaptive Triangulations (2023)](https://doi.org/10.1111/cgf.14747): Optimizes a common triangulation of two genus-zero meshes under one objective that combines mapping distortion, triangulation quality, and approximation error.
+- [Implicit Minimal Surfaces for Bijective Correspondences (2026)](https://doi.org/10.1145/3811368): Represents a bijection as an implicit surface in the product of two shapes and minimizes its area, an energy bounded by area distortion below and the Dirichlet energy above, so it untangles poor initial maps without barriers or remeshing.
 
 ### Grid Based Fluids
 

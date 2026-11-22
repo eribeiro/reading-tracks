@@ -58,7 +58,60 @@ lineages:
     - vertex-block-descent-2024
     - augmented-vertex-block-descent-2025
     - implicit-position-based-fluids-2025
+  energy-based-surface-correspondence:
+    - multiresolution-analysis-meshes-1995
+    - least-squares-conformal-maps-2002
+    - inter-surface-mapping-2004
+    - generalized-multidimensional-scaling-2006
+    - conformal-equivalence-triangle-meshes-2008
+    - blended-intrinsic-maps-2011
+    - integer-linear-programming-shape-matching-2011
+    - functional-maps-2012
+    - bijective-parameterization-free-boundaries-2015
+    - hyperbolic-orbifold-tutte-embeddings-2016
+    - variance-minimizing-transport-plans-2017
+    - product-manifold-filter-2017
+    - reversible-harmonic-maps-2019
+    - elastic-correspondence-triangle-meshes-2019
+    - distortion-minimizing-injective-maps-2019
+    - zoomout-2019
+    - inter-surface-maps-constant-curvature-2020
+    - enigma-2020
+    - discrete-conformal-equivalence-polyhedral-2021
+    - integer-coordinates-intrinsic-2021
+    - compatible-intrinsic-triangulations-2022
+    - scalable-combinatorial-shape-matching-2022
+    - surface-maps-adaptive-triangulations-2023
+    - implicit-minimal-surfaces-correspondence-2026
 papers:
+  - id: multiresolution-analysis-meshes-1995
+    title: Multiresolution Analysis of Arbitrary Meshes
+    year: 1995
+    authors:
+      - Matthias Eck
+      - Tony DeRose
+      - Tom Duchamp
+      - Hugues Hoppe
+      - Michael Lounsbery
+      - Werner Stuetzle
+    venue: SIGGRAPH
+    areas:
+      - Geometry Processing
+    tags:
+      - harmonic maps
+      - Dirichlet energy
+      - parameterization
+      - remeshing
+    type: foundational
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Parameterizes mesh patches over a base domain with discrete harmonic maps, the first widely used appearance of the Dirichlet energy as a mapping objective in geometry processing.
+    difficulty: intermediate
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/218380.218440
+    predecessors: []
+    successors: []
   - id: smoothed-particles-1996
     title: 'Smoothed Particles: A New Paradigm for Animating Highly Deformable Bodies'
     year: 1996
@@ -160,6 +213,58 @@ papers:
     predecessors:
       - stable-fluids-1999
     successors: []
+  - id: least-squares-conformal-maps-2002
+    title: Least Squares Conformal Maps for Automatic Texture Atlas Generation
+    year: 2002
+    authors:
+      - Bruno Lévy
+      - Sylvain Petitjean
+      - Nicolas Ray
+      - Jérome Maillot
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - conformal maps
+      - LSCM
+      - parameterization
+      - Cauchy-Riemann
+    type: foundational
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Minimizes the squared violation of the discrete Cauchy-Riemann equations with a free boundary, the standard least-squares conformal energy that later mapping methods build on.
+    difficulty: intermediate
+    reading_time_minutes: 45
+    links:
+      paper: https://doi.org/10.1145/566654.566590
+    predecessors: []
+    successors: []
+  - id: inter-surface-mapping-2004
+    title: Inter-Surface Mapping
+    year: 2004
+    authors:
+      - John Schreiner
+      - Arul Asirvatham
+      - Emil Praun
+      - Hugues Hoppe
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - inter-surface maps
+      - symmetric stretch
+      - common domain
+      - coarse-to-fine
+    type: foundational
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Computes a map between two surfaces through a common base domain while minimizing a symmetric stretch energy that penalizes distortion of both the map and its inverse.
+    difficulty: intermediate
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1145/1015706.1015812
+    predecessors: []
+    successors: []
   - id: animating-sand-fluid-2005
     title: Animating Sand as a Fluid
     year: 2005
@@ -214,6 +319,31 @@ papers:
     reading_time_minutes: 90
     links:
       paper: https://doi.org/10.1145/1141911.1142012
+    predecessors: []
+    successors: []
+  - id: generalized-multidimensional-scaling-2006
+    title: 'Generalized Multidimensional Scaling: A Framework for Isometry-Invariant Partial Surface Matching'
+    year: 2006
+    authors:
+      - Alexander M. Bronstein
+      - Michael M. Bronstein
+      - Ron Kimmel
+    venue: PNAS
+    areas:
+      - Geometry Processing
+    tags:
+      - GMDS
+      - geodesic distances
+      - Gromov-Hausdorff
+      - isometric matching
+    type: foundational
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Embeds one surface into another by minimizing a stress energy on geodesic distances, a computable relaxation of the Gromov-Hausdorff distance for isometry-invariant matching.
+    difficulty: intermediate
+    reading_time_minutes: 30
+    links:
+      paper: https://doi.org/10.1073/pnas.0508601103
     predecessors: []
     successors: []
   - id: screen-space-meshes-2007
@@ -387,6 +517,31 @@ papers:
       - practical-gi-hair-rendering-2007
       - deep-opacity-maps-2008
     successors: []
+  - id: conformal-equivalence-triangle-meshes-2008
+    title: Conformal Equivalence of Triangle Meshes
+    year: 2008
+    authors:
+      - Boris Springborn
+      - Peter Schröder
+      - Ulrich Pinkall
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - discrete conformal maps
+      - convex energy
+      - scale factors
+      - curvature prescription
+    type: foundational
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Reaches prescribed curvatures by minimizing a convex energy in per-vertex logarithmic scale factors, making discrete conformal equivalence a well-posed optimization.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/1360612.1360676
+    predecessors: []
+    successors: []
   - id: fluid-dst-dct-2009
     title: Real-time Fluid Simulation Using Discrete Sine/Cosine Transforms
     year: 2009
@@ -471,6 +626,57 @@ papers:
     predecessors:
       - practical-animation-liquids-2001
     successors: []
+  - id: blended-intrinsic-maps-2011
+    title: Blended Intrinsic Maps
+    year: 2011
+    authors:
+      - Vladimir G. Kim
+      - Yaron Lipman
+      - Thomas Funkhouser
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - Möbius maps
+      - conformal maps
+      - map blending
+      - non-rigid correspondence
+    type: classic
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Blends many candidate conformal (Möbius) maps with smooth weights chosen to keep local area distortion low, producing dense correspondences between nearly isometric shapes.
+    difficulty: intermediate
+    reading_time_minutes: 45
+    links:
+      paper: https://doi.org/10.1145/2010324.1964974
+    predecessors: []
+    successors: []
+  - id: integer-linear-programming-shape-matching-2011
+    title: Large-Scale Integer Linear Programming for Orientation Preserving 3D Shape Matching
+    year: 2011
+    authors:
+      - Thomas Windheuser
+      - Ulrich Schlickewei
+      - Frank R. Schmidt
+      - Daniel Cremers
+    venue: CGF
+    areas:
+      - Geometry Processing
+    tags:
+      - product space
+      - thin shells
+      - integer linear programming
+      - geometric consistency
+    type: classic
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Casts matching as finding a minimal thin-shell elastic surface in the product of the two meshes, solved as an integer linear program with geometric-consistency constraints.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1111/j.1467-8659.2011.02021.x
+    predecessors: []
+    successors: []
   - id: multiflip-2012
     title: MultiFLIP for Energetic Two-Phase Fluid Simulation
     year: 2012
@@ -497,6 +703,33 @@ papers:
       paper: https://doi.org/10.1145/2159516.2159522
     predecessors:
       - animating-sand-fluid-2005
+    successors: []
+  - id: functional-maps-2012
+    title: 'Functional Maps: A Flexible Representation of Maps Between Shapes'
+    year: 2012
+    authors:
+      - Maks Ovsjanikov
+      - Mirela Ben-Chen
+      - Justin Solomon
+      - Adrian Butscher
+      - Leonidas Guibas
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - functional maps
+      - Laplace-Beltrami basis
+      - least squares
+      - descriptors
+    type: classic
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Represents a map as a linear operator between function spaces and solves a least-squares energy over descriptor constraints, regularized to commute with the Laplacian.
+    difficulty: intermediate
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/2185520.2185526
+    predecessors: []
     successors: []
   - id: position-based-fluids-2013
     title: Position Based Fluids
@@ -553,6 +786,30 @@ papers:
     predecessors:
       - animating-sand-fluid-2005
     successors: []
+  - id: bijective-parameterization-free-boundaries-2015
+    title: Bijective Parameterization with Free Boundaries
+    year: 2015
+    authors:
+      - Jason Smith
+      - Scott Schaefer
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - symmetric Dirichlet
+      - bijective maps
+      - barrier functions
+      - line search
+    type: classic
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Minimizes the symmetric Dirichlet energy with a boundary barrier and a foldover-free line search, the standard way to keep a distortion-minimizing map bijective.
+    difficulty: intermediate
+    reading_time_minutes: 40
+    links:
+      paper: https://doi.org/10.1145/2766947
+    predecessors: []
+    successors: []
   - id: real-time-hair-mesh-simulation-2016
     title: Real-Time Hair Mesh Simulation
     year: 2016
@@ -579,6 +836,84 @@ papers:
       paper: https://doi.org/10.1145/2856400.2856412
     predecessors:
       - hair-meshes-2009
+    successors: []
+  - id: hyperbolic-orbifold-tutte-embeddings-2016
+    title: Hyperbolic Orbifold Tutte Embeddings
+    year: 2016
+    authors:
+      - Noam Aigerman
+      - Yaron Lipman
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - Tutte embeddings
+      - orbifolds
+      - hyperbolic geometry
+      - common domain
+    type: classic
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Maps both surfaces into a common hyperbolic orbifold with Tutte-style convex-combination embeddings and composes them, giving bijective maps that respect landmark constraints.
+    difficulty: advanced
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1145/2980179.2982412
+    predecessors: []
+    successors: []
+  - id: variance-minimizing-transport-plans-2017
+    title: Variance-Minimizing Transport Plans for Inter-Surface Mapping
+    year: 2017
+    authors:
+      - Manish Mandad
+      - David Cohen-Steiner
+      - Leif Kobbelt
+      - Pierre Alliez
+      - Mathieu Desbrun
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - optimal transport
+      - transport plans
+      - inter-surface maps
+      - variance
+    type: classic
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Computes an optimal transport plan between two surfaces and minimizes its spread, so the plan concentrates into a near-bijective inter-surface map without a common domain.
+    difficulty: advanced
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1145/3072959.3073671
+    predecessors: []
+    successors: []
+  - id: product-manifold-filter-2017
+    title: 'Product Manifold Filter: Non-rigid Shape Correspondence via Kernel Density Estimation in the Product Space'
+    year: 2017
+    authors:
+      - Matthias Vestner
+      - Roee Litman
+      - Emanuele Rodolà
+      - Alex Bronstein
+      - Daniel Cremers
+    venue: CVPR
+    areas:
+      - Geometry Processing
+    tags:
+      - product space
+      - kernel density estimation
+      - bijective matching
+      - non-rigid correspondence
+    type: classic
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Treats a correspondence as a surface in the product space and refines it with kernel density estimates, the same map-as-graph premise that the later minimal-surface work makes explicit.
+    difficulty: intermediate
+    reading_time_minutes: 40
+    links:
+      paper: https://doi.org/10.1109/CVPR.2017.707
+    predecessors: []
     successors: []
   - id: multiple-fluids-star-2018
     title: 'Visual Simulation of Multiple Fluids in Computer Graphics: A State-of-the-Art Report'
@@ -667,6 +1002,168 @@ papers:
     predecessors:
       - screen-space-meshes-2007
     successors: []
+  - id: reversible-harmonic-maps-2019
+    title: Reversible Harmonic Maps between Discrete Surfaces
+    year: 2019
+    authors:
+      - Danielle Ezuz
+      - Justin Solomon
+      - Mirela Ben-Chen
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - harmonic maps
+      - Dirichlet energy
+      - reversibility
+      - direct maps
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Minimizes the Dirichlet energy of forward and backward maps plus a term that makes them inverses, computing maps directly between meshes without an intermediate domain.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/3202660
+    predecessors: []
+    successors: []
+  - id: elastic-correspondence-triangle-meshes-2019
+    title: Elastic Correspondence between Triangle Meshes
+    year: 2019
+    authors:
+      - Danielle Ezuz
+      - Behrend Heeren
+      - Omri Azencot
+      - Martin Rumpf
+      - Mirela Ben-Chen
+    venue: CGF
+    areas:
+      - Geometry Processing
+    tags:
+      - thin shells
+      - elastic energy
+      - deformation
+      - non-isometric matching
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Deforms the source toward the target while minimizing a rigid-motion-invariant thin-shell elastic energy, so the correspondence follows the cheapest physical deformation.
+    difficulty: advanced
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1111/cgf.13624
+    predecessors: []
+    successors: []
+  - id: distortion-minimizing-injective-maps-2019
+    title: Distortion-Minimizing Injective Maps Between Surfaces
+    year: 2019
+    authors:
+      - Patrick Schmidt
+      - Janis Born
+      - Marcel Campen
+      - Leif Kobbelt
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - injective maps
+      - intrinsic distortion
+      - mesh overlay
+      - disk topology
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Minimizes intrinsic distortion of a map between disk-topology surfaces by optimizing both surfaces into a shared planar domain over a mesh overlay, guaranteeing injectivity.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/3355089.3356519
+    predecessors:
+      - inter-surface-mapping-2004
+    successors: []
+  - id: zoomout-2019
+    title: 'ZoomOut: Spectral Upsampling for Efficient Shape Correspondence'
+    year: 2019
+    authors:
+      - Simone Melzi
+      - Jing Ren
+      - Emanuele Rodolà
+      - Abhishek Sharma
+      - Peter Wonka
+      - Maks Ovsjanikov
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - functional maps
+      - spectral upsampling
+      - pointwise maps
+      - refinement
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Refines a small functional map by alternating with pointwise maps at growing spectral resolution, a simple iterative scheme that became a standard post-processing step.
+    difficulty: introductory
+    reading_time_minutes: 30
+    links:
+      paper: https://doi.org/10.1145/3355089.3356524
+    predecessors:
+      - functional-maps-2012
+    successors: []
+  - id: inter-surface-maps-constant-curvature-2020
+    title: Inter-Surface Maps via Constant-Curvature Metrics
+    year: 2020
+    authors:
+      - Patrick Schmidt
+      - Marcel Campen
+      - Janis Born
+      - Leif Kobbelt
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - inter-surface maps
+      - constant curvature metrics
+      - intrinsic distortion
+      - arbitrary genus
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Extends distortion-minimizing inter-surface maps to closed surfaces of any genus by optimizing over constant-curvature metrics with geodesic interpolation.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/3386569.3392399
+    predecessors:
+      - distortion-minimizing-injective-maps-2019
+    successors: []
+  - id: enigma-2020
+    title: 'ENIGMA: Evolutionary Non-Isometric Geometry Matching'
+    year: 2020
+    authors:
+      - Michal Edelstein
+      - Danielle Ezuz
+      - Mirela Ben-Chen
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - genetic algorithms
+      - landmarks
+      - metric distortion
+      - non-isometric matching
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Searches over sparse landmark sets with a genetic algorithm, scoring each by the metric distortion of its dense extension, to match strongly non-isometric shapes.
+    difficulty: intermediate
+    reading_time_minutes: 40
+    links:
+      paper: https://doi.org/10.1145/3386569.3392447
+    predecessors:
+      - reversible-harmonic-maps-2019
+      - elastic-correspondence-triangle-meshes-2019
+    successors: []
   - id: physical-validation-simulators-2021
     title: Physical Validation of Simulators in Computer Graphics
     year: 2021
@@ -697,6 +1194,58 @@ papers:
       paper: https://doi.org/10.1145/3450626.3459931
     predecessors:
       - super-helices-2006
+    successors: []
+  - id: discrete-conformal-equivalence-polyhedral-2021
+    title: Discrete Conformal Equivalence of Polyhedral Surfaces
+    year: 2021
+    authors:
+      - Mark Gillespie
+      - Boris Springborn
+      - Keenan Crane
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - discrete conformal maps
+      - intrinsic Delaunay
+      - Ptolemy flips
+      - uniformization
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Minimizes the convex conformal energy of the 2008 conformal-equivalence paper on an intrinsic Delaunay triangulation that flips as it goes, yielding exact discrete conformal maps for any input mesh.
+    difficulty: advanced
+    reading_time_minutes: 60
+    links:
+      paper: https://doi.org/10.1145/3450626.3459763
+    predecessors:
+      - conformal-equivalence-triangle-meshes-2008
+    successors: []
+  - id: integer-coordinates-intrinsic-2021
+    title: Integer Coordinates for Intrinsic Geometry Processing
+    year: 2021
+    authors:
+      - Mark Gillespie
+      - Nicholas Sharp
+      - Keenan Crane
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - intrinsic triangulations
+      - normal coordinates
+      - correspondence tracking
+      - data structures
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Tracks the correspondence between an intrinsic triangulation and its input mesh with integer normal coordinates; it minimizes no energy itself but is the machinery later map methods rely on.
+    difficulty: advanced
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1145/3478513.3480522
+    predecessors:
+      - discrete-conformal-equivalence-polyhedral-2021
     successors: []
   - id: loki-2022
     title: 'Loki: A Unified Multiphysics Simulation Framework for Production'
@@ -789,6 +1338,56 @@ papers:
     predecessors:
       - smoothed-particles-1996
     successors: []
+  - id: compatible-intrinsic-triangulations-2022
+    title: Compatible Intrinsic Triangulations
+    year: 2022
+    authors:
+      - Kenshi Takayama
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - intrinsic triangulations
+      - compatible meshing
+      - mapping distortion
+      - direct maps
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Builds a pair of corresponding intrinsic triangulations directly on both surfaces and optimizes their mapping distortion, avoiding any intermediate parameter domain.
+    difficulty: advanced
+    reading_time_minutes: 50
+    links:
+      paper: https://doi.org/10.1145/3528223.3530175
+    predecessors: []
+    successors: []
+  - id: scalable-combinatorial-shape-matching-2022
+    title: A Scalable Combinatorial Solver for Elastic Geometrically Consistent 3D Shape Matching
+    year: 2022
+    authors:
+      - Paul Roetzer
+      - Paul Swoboda
+      - Daniel Cremers
+      - Florian Bernard
+    venue: CVPR
+    areas:
+      - Geometry Processing
+    tags:
+      - product space
+      - elastic energy
+      - Lagrange duality
+      - combinatorial optimization
+    type: essential
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Solves the product-space elastic matching formulation of Windheuser et al. at scale with a Lagrange dual and primal heuristics, giving geometrically consistent matches with optimality bounds.
+    difficulty: advanced
+    reading_time_minutes: 45
+    links:
+      paper: https://doi.org/10.1109/CVPR52688.2022.00052
+    predecessors:
+      - integer-linear-programming-shape-matching-2011
+    successors: []
   - id: sag-free-hair-initialization-2023
     title: Sag-Free Initialization for Strand-Based Hybrid Hair Simulation
     year: 2023
@@ -873,6 +1472,32 @@ papers:
       paper: https://doi.org/10.1145/3606920
     predecessors:
       - discrete-elastic-rods-2008
+    successors: []
+  - id: surface-maps-adaptive-triangulations-2023
+    title: Surface Maps via Adaptive Triangulations
+    year: 2023
+    authors:
+      - Patrick Schmidt
+      - D. Pieper
+      - Leif Kobbelt
+    venue: CGF
+    areas:
+      - Geometry Processing
+    tags:
+      - common triangulation
+      - adaptive remeshing
+      - mapping distortion
+      - genus zero
+    type: current
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Optimizes a common triangulation of two genus-zero meshes under one objective that combines mapping distortion, triangulation quality, and approximation error.
+    difficulty: advanced
+    reading_time_minutes: 45
+    links:
+      paper: https://doi.org/10.1111/cgf.14747
+    predecessors:
+      - inter-surface-maps-constant-curvature-2020
     successors: []
   - id: physically-guided-hair-interpolation-2024
     title: Real-time Physically Guided Hair Interpolation
@@ -1142,4 +1767,40 @@ papers:
       paper: https://doi.org/10.1145/3757377.3764005
     predecessors:
       - position-based-fluids-2013
+    successors: []
+  - id: implicit-minimal-surfaces-correspondence-2026
+    title: Implicit Minimal Surfaces for Bijective Correspondences
+    year: 2026
+    authors:
+      - Etienne Corman
+      - Yousuf Soliman
+      - Robin Magnet
+      - Mark Gillespie
+    venue: ACM TOG
+    areas:
+      - Geometry Processing
+    tags:
+      - minimal surfaces
+      - product space
+      - Ginzburg-Landau
+      - bijective maps
+    type: current
+    lineages:
+      - energy-based-surface-correspondence
+    why_read: Represents a bijection as an implicit surface in the product of two shapes and minimizes its area, an energy bounded by area distortion below and the Dirichlet energy above, so it untangles poor initial maps without barriers or remeshing.
+    difficulty: advanced
+    reading_time_minutes: 75
+    links:
+      paper: https://doi.org/10.1145/3811368
+    predecessors:
+      - integer-coordinates-intrinsic-2021
+      - reversible-harmonic-maps-2019
+      - inter-surface-maps-constant-curvature-2020
+      - surface-maps-adaptive-triangulations-2023
+      - hyperbolic-orbifold-tutte-embeddings-2016
+      - compatible-intrinsic-triangulations-2022
+      - product-manifold-filter-2017
+      - integer-linear-programming-shape-matching-2011
+      - scalable-combinatorial-shape-matching-2022
+      - functional-maps-2012
     successors: []
