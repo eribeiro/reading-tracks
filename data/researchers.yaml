@@ -48,7 +48,6 @@ researchers:
       - hybrid particle-grid
     paper_ids:
       - affine-particle-in-cell-2015
-      - guided-bubbles-wet-foam-2022
       - loki-2022
   - id: alvin-shi
     name: Alvin Shi
@@ -363,18 +362,6 @@ researchers:
     paper_ids:
       - lifted-curls-2023
       - curly-cue-2024
-  - id: haozhe-su
-    name: Haozhe Su
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - height fields
-      - sand-water mixtures
-      - shallow water equations
-      - erosion
-    paper_ids:
-      - sand-water-heightfield-2023
   - id: henrik-wann-jensen
     name: Henrik Wann Jensen
     areas:
@@ -516,12 +503,10 @@ researchers:
       - Fluid Simulation
       - Physically Based Animation
     topics:
-      - whitewater
-      - bubbles
-      - foam
-      - two-way coupling
+      - multiphysics
+      - production simulation
+      - solver coupling
     paper_ids:
-      - guided-bubbles-wet-foam-2022
       - loki-2022
   - id: john-edholm
     name: John Edholm
@@ -575,7 +560,6 @@ researchers:
       - rest state
     paper_ids:
       - sag-free-hair-initialization-2023
-      - sand-water-heightfield-2023
       - physically-guided-hair-interpolation-2024
       - stable-cosserat-rods-2025
   - id: landon-boyd
@@ -713,18 +697,6 @@ researchers:
       - interface tracking
     paper_ids:
       - multiple-fluids-star-2018
-  - id: mridul-aanjaneya
-    name: Mridul Aanjaneya
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - height fields
-      - sand-water mixtures
-      - shallow water equations
-      - erosion
-    paper_ids:
-      - sand-water-heightfield-2023
   - id: nick-foster
     name: Nick Foster
     areas:
@@ -832,12 +804,10 @@ researchers:
       - Fluid Simulation
       - Physically Based Animation
     topics:
-      - whitewater
-      - bubbles
-      - foam
-      - two-way coupling
+      - multiphysics
+      - production simulation
+      - solver coupling
     paper_ids:
-      - guided-bubbles-wet-foam-2022
       - loki-2022
   - id: sebastien-neukirch
     name: Sébastien Neukirch
@@ -887,18 +857,6 @@ researchers:
       - machine learning
     paper_ids:
       - fluid-simulation-survey-2024
-  - id: siyu-zhang
-    name: Siyu Zhang
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - height fields
-      - sand-water mixtures
-      - shallow water equations
-      - erosion
-    paper_ids:
-      - sand-water-heightfield-2023
   - id: stefan-rhys-jeske
     name: Stefan Rhys Jeske
     areas:
@@ -1038,7 +996,6 @@ researchers:
       - hybrid hair
     paper_ids:
       - sag-free-hair-initialization-2023
-      - sand-water-heightfield-2023
       - physically-guided-hair-interpolation-2024
   - id: xu-yun-yang
     name: Xu-Yun Yang
@@ -1102,5 +1059,4 @@ researchers:
       - hybrid hair
     paper_ids:
       - sag-free-hair-initialization-2023
-      - sand-water-heightfield-2023
       - physically-guided-hair-interpolation-2024

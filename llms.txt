@@ -1,6 +1,6 @@
 # ReadingTracks
 
-> Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club. A hand-curated catalog of 27 papers grouped into 6 reading tracks, with 24 'read A before B' edges.
+> Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club. A hand-curated catalog of 25 papers grouped into 6 reading tracks, with 23 'read A before B' edges.
 
 The catalog's value is its curation: which papers belong together and what to read first. Edges are conceptual reading-order hints, not a citation graph. Prefer the structured data below over scraping the HTML page.
 
@@ -41,7 +41,6 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Animating Sand as a Fluid (2005)](https://doi.org/10.1145/1073204.1073298): Reintroduces PIC/FLIP to graphics as a low-dissipation alternative to semi-Lagrangian advection and uses it to model sand as a frictional continuum.
 - [MultiFLIP for Energetic Two-Phase Fluid Simulation (2012)](https://doi.org/10.1145/2159516.2159522): Extends FLIP to simulate air and water together, capturing energetic effects such as bubbles, glugging, and splashes that single-phase liquid solvers lose.
 - [The Affine Particle-in-Cell Method (2015)](https://doi.org/10.1145/2766996): Gives each particle a local affine velocity field so particle-grid transfers conserve angular momentum, removing PIC's dissipation without FLIP's noise.
-- [Guided Bubbles and Wet Foam for Realistic Whitewater Simulation (2022)](https://doi.org/10.1145/3528223.3530059): Treats bubbles as discrete air particles two-way coupled with a sparse Eulerian flow and adds a wet-foam model, producing whitewater detail used in feature-film production.
 - [Loki: A Unified Multiphysics Simulation Framework for Production (2022)](https://doi.org/10.1145/3528223.3530058): Describes a production framework that couples fluids, solids, cloth, hair, and other materials under one design, with an account of the engineering decisions behind feature-film simulation.
 
 ### Multiphase And Multiphysics
@@ -50,9 +49,7 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Fluid Simulation with Articulated Bodies (2010)](https://doi.org/10.1109/TVCG.2009.66): Two-way couples a grid fluid with articulated characters driven by motion capture, producing swimming motion that responds plausibly to the surrounding water.
 - [MultiFLIP for Energetic Two-Phase Fluid Simulation (2012)](https://doi.org/10.1145/2159516.2159522): Extends FLIP to simulate air and water together, capturing energetic effects such as bubbles, glugging, and splashes that single-phase liquid solvers lose.
 - [Visual Simulation of Multiple Fluids in Computer Graphics: A State-of-the-Art Report (2018)](https://doi.org/10.1007/s11390-018-1829-0): Organizes the graphics literature on immiscible, miscible, and multi-material fluid simulation by method and interface representation, with clear pointers to the open problems.
-- [Guided Bubbles and Wet Foam for Realistic Whitewater Simulation (2022)](https://doi.org/10.1145/3528223.3530059): Treats bubbles as discrete air particles two-way coupled with a sparse Eulerian flow and adds a wet-foam model, producing whitewater detail used in feature-film production.
 - [Loki: A Unified Multiphysics Simulation Framework for Production (2022)](https://doi.org/10.1145/3528223.3530058): Describes a production framework that couples fluids, solids, cloth, hair, and other materials under one design, with an account of the engineering decisions behind feature-film simulation.
-- [Real-time Height-field Simulation of Sand and Water Mixtures (2023)](https://doi.org/10.1145/3610548.3618159): Extends height-field shallow water to coupled sand and water layers, producing real-time erosion, sediment transport, and wet-sand behavior for games.
 - [Multiphysics Simulation Methods in Computer Graphics (2025)](https://doi.org/10.1111/cgf.70082): A Eurographics state-of-the-art report on coupling fluids, solids, and other phenomena in graphics, comparing unified and partitioned approaches to multiphysics simulation.
 
 ### Particle Based Fluids

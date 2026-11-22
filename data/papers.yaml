@@ -18,16 +18,13 @@ lineages:
     - animating-sand-fluid-2005
     - multiflip-2012
     - affine-particle-in-cell-2015
-    - guided-bubbles-wet-foam-2022
     - loki-2022
   multiphase-and-multiphysics:
     - two-way-coupled-sph-pls-2008
     - fluid-articulated-bodies-2010
     - multiflip-2012
     - multiple-fluids-star-2018
-    - guided-bubbles-wet-foam-2022
     - loki-2022
-    - sand-water-heightfield-2023
     - multiphysics-simulation-star-2025
   simulation-surveys:
     - multiple-fluids-star-2018
@@ -490,34 +487,6 @@ papers:
     predecessors:
       - super-helices-2006
     successors: []
-  - id: guided-bubbles-wet-foam-2022
-    title: Guided Bubbles and Wet Foam for Realistic Whitewater Simulation
-    year: 2022
-    authors:
-      - Joel Wretborn
-      - Sean Flynn
-      - Alexey Stomakhin
-    venue: ACM TOG
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    tags:
-      - whitewater
-      - bubbles
-      - foam
-      - two-way coupling
-    type: current
-    lineages:
-      - hybrid-particle-grid-methods
-      - multiphase-and-multiphysics
-    why_read: Treats bubbles as discrete air particles two-way coupled with a sparse Eulerian flow and adds a wet-foam model, producing whitewater detail used in feature-film production.
-    difficulty: advanced
-    reading_time_minutes: 75
-    links:
-      paper: https://doi.org/10.1145/3528223.3530059
-    predecessors:
-      - multiflip-2012
-    successors: []
   - id: loki-2022
     title: 'Loki: A Unified Multiphysics Simulation Framework for Production'
     year: 2022
@@ -636,35 +605,6 @@ papers:
       paper: https://doi.org/10.1145/3606920
     predecessors:
       - discrete-elastic-rods-2008
-    successors: []
-  - id: sand-water-heightfield-2023
-    title: Real-time Height-field Simulation of Sand and Water Mixtures
-    year: 2023
-    authors:
-      - Haozhe Su
-      - Siyu Zhang
-      - Zherong Pan
-      - Mridul Aanjaneya
-      - Xifeng Gao
-      - Kui Wu
-    venue: SIGGRAPH Asia
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    tags:
-      - height fields
-      - sand-water mixtures
-      - shallow water equations
-      - erosion
-    type: current
-    lineages:
-      - multiphase-and-multiphysics
-    why_read: Extends height-field shallow water to coupled sand and water layers, producing real-time erosion, sediment transport, and wet-sand behavior for games.
-    difficulty: intermediate
-    reading_time_minutes: 50
-    links:
-      paper: https://doi.org/10.1145/3610548.3618159
-    predecessors:
     successors: []
   - id: physically-guided-hair-interpolation-2024
     title: Real-time Physically Guided Hair Interpolation
