@@ -1,6 +1,6 @@
 # ReadingTracks
 
-> Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club. A hand-curated catalog of 42 papers grouped into 7 reading tracks, with 37 'read A before B' edges.
+> Papers, researchers, venues, and reading tracks for a computer graphics and physics-based simulation reading club. A hand-curated catalog of 27 papers grouped into 6 reading tracks, with 24 'read A before B' edges.
 
 The catalog's value is its curation: which papers belong together and what to read first. Edges are conceptual reading-order hints, not a citation graph. Prefer the structured data below over scraping the HTML page.
 
@@ -41,7 +41,6 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Animating Sand as a Fluid (2005)](https://doi.org/10.1145/1073204.1073298): Reintroduces PIC/FLIP to graphics as a low-dissipation alternative to semi-Lagrangian advection and uses it to model sand as a frictional continuum.
 - [MultiFLIP for Energetic Two-Phase Fluid Simulation (2012)](https://doi.org/10.1145/2159516.2159522): Extends FLIP to simulate air and water together, capturing energetic effects such as bubbles, glugging, and splashes that single-phase liquid solvers lose.
 - [The Affine Particle-in-Cell Method (2015)](https://doi.org/10.1145/2766996): Gives each particle a local affine velocity field so particle-grid transfers conserve angular momentum, removing PIC's dissipation without FLIP's noise.
-- [Ships, Splashes, and Waves on a Vast Ocean (2021)](https://doi.org/10.1145/3478513.3480495): Couples a local FLIP simulation near ships with a boundary element model of the surrounding ocean, so splashes and wakes can sit inside an effectively unbounded sea.
 - [Guided Bubbles and Wet Foam for Realistic Whitewater Simulation (2022)](https://doi.org/10.1145/3528223.3530059): Treats bubbles as discrete air particles two-way coupled with a sparse Eulerian flow and adds a wet-foam model, producing whitewater detail used in feature-film production.
 - [Loki: A Unified Multiphysics Simulation Framework for Production (2022)](https://doi.org/10.1145/3528223.3530058): Describes a production framework that couples fluids, solids, cloth, hair, and other materials under one design, with an account of the engineering decisions behind feature-film simulation.
 
@@ -56,26 +55,6 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Real-time Height-field Simulation of Sand and Water Mixtures (2023)](https://doi.org/10.1145/3610548.3618159): Extends height-field shallow water to coupled sand and water layers, producing real-time erosion, sediment transport, and wet-sand behavior for games.
 - [Multiphysics Simulation Methods in Computer Graphics (2025)](https://doi.org/10.1111/cgf.70082): A Eurographics state-of-the-art report on coupling fluids, solids, and other phenomena in graphics, comparing unified and partitioned approaches to multiphysics simulation.
 
-### Ocean And Water Waves
-
-- [Real-time Breaking Waves for Shallow Water Simulations (2007)](https://doi.org/10.1109/PG.2007.33): Detects steep wave fronts in a height-field shallow water solver and replaces them with overturning wave patches and particles, adding breaking waves that a pure height field cannot represent.
-- [Wave Particles (2007)](https://doi.org/10.1145/1275808.1276501): Represents propagating surface waves as particles that carry local deviations, giving real-time two-way interaction between water and floating objects without a full fluid solve.
-- [Real-time Simulation of Large Bodies of Water with Small Scale Details (2010)](https://diglib.eg.org/handle/10.2312/SCA.SCA10.197-206): Pairs a shallow water solver that handles arbitrary terrain and wet-dry regions with particles for splashes and foam, scaling interactive water to large open scenes.
-- [Real-time Realistic Ocean Lighting using Seamless Transitions from Geometry to BRDF (2010)](https://doi.org/10.1111/j.1467-8659.2009.01618.x): Shows how to shade an ocean consistently from close-up geometric waves to distant sub-pixel waves by moving unresolved wave slopes into a statistical BRDF.
-- [A Survey of Ocean Simulation and Rendering Techniques in Computer Graphics (2011)](https://doi.org/10.1111/j.1467-8659.2010.01828.x): Surveys spectral, parametric, and physically based approaches to ocean surface animation and the rendering techniques used for them, providing a map of the field before the 2010s wave work.
-- [Water Wave Animation via Wavefront Parameter Interpolation (2015)](https://doi.org/10.1145/2714572): Tracks wavefronts with a coarse set of samples and interpolates wave parameters between them, producing detailed propagating waves far beyond the simulation resolution.
-- [Water Surface Wavelets (2018)](https://doi.org/10.1145/3197517.3201336): Simulates wave amplitudes over position, direction, and wavelength, so real-time water can show detail several orders of magnitude finer than its simulation grid while still interacting with obstacles.
-- [Fundamental Solutions for Water Wave Animation (2019)](https://doi.org/10.1145/3306346.3323002): Solves wave propagation and scattering around obstacles in the frequency domain with fundamental solutions, avoiding a volumetric grid over large water surfaces.
-- [Wave Curves: Simulating Lagrangian Water Waves on Dynamically Deforming Surfaces (2020)](https://doi.org/10.1145/3386569.3392466): Represents wavefronts as curves that travel over a deforming base water surface, adding production-quality wave detail on top of existing large-scale simulations.
-- [Ships, Splashes, and Waves on a Vast Ocean (2021)](https://doi.org/10.1145/3478513.3480495): Couples a local FLIP simulation near ships with a boundary element model of the surrounding ocean, so splashes and wakes can sit inside an effectively unbounded sea.
-- [Guided Bubbles and Wet Foam for Realistic Whitewater Simulation (2022)](https://doi.org/10.1145/3528223.3530059): Treats bubbles as discrete air particles two-way coupled with a sparse Eulerian flow and adds a wet-foam model, producing whitewater detail used in feature-film production.
-- [Generalizing Shallow Water Simulations with Dispersive Surface Waves (2023)](https://doi.org/10.1145/3592098): Separates a shallow water flow into bulk and surface components and propagates the surface waves with correct dispersion, fixing the wrong wave speeds that pure shallow water solvers produce.
-- [Real-time Height-field Simulation of Sand and Water Mixtures (2023)](https://doi.org/10.1145/3610548.3618159): Extends height-field shallow water to coupled sand and water layers, producing real-time erosion, sediment transport, and wet-sand behavior for games.
-- [Aquatic-GS: A Hybrid 3D Representation for Underwater Scenes (2024)](https://arxiv.org/abs/2411.00239): Pairs 3D Gaussian splatting for objects with an implicit model of the water medium, so underwater scenes can be reconstructed and rendered with or without the water's effects.
-- [Physically Accurate Real-Time Synthesis of Ocean Waves for Maritime Simulators (2024)](https://doi.org/10.1016/j.apor.2023.103866): Revisits the FFT-based Fourier approach to ocean synthesis with an emphasis on physical accuracy rather than appearance, exploiting the equivalence between wavenumber and frequency-direction spectra.
-- [Real-Time Wave Simulation of Large-Scale Open Sea Based on Self-Adaptive Filtering and Screen Space Level of Detail (2024)](https://doi.org/10.3390/jmse12040572): Combines adaptive spectral filtering with a screen-space level-of-detail grid to render large open-sea surfaces in real time without visible aliasing at distance.
-- [Arc Blanc: A Real Time Ocean Simulation Framework (2025)](https://arxiv.org/abs/2503.03326): Describes a complete real-time ocean framework covering wave models, coupling, and rendering, a useful end-to-end view of how the individual techniques fit together.
-
 ### Particle Based Fluids
 
 - [Smoothed Particles: A New Paradigm for Animating Highly Deformable Bodies (1996)](https://doi.org/10.1007/978-3-7091-7486-9_5): Brings smoothed particle hydrodynamics from astrophysics into graphics, showing how particles can approximate local physical quantities to animate highly deformable, fluid-like bodies.
@@ -85,7 +64,6 @@ The catalog's value is its curation: which papers belong together and what to re
 
 ### Simulation Surveys
 
-- [A Survey of Ocean Simulation and Rendering Techniques in Computer Graphics (2011)](https://doi.org/10.1111/j.1467-8659.2010.01828.x): Surveys spectral, parametric, and physically based approaches to ocean surface animation and the rendering techniques used for them, providing a map of the field before the 2010s wave work.
 - [Visual Simulation of Multiple Fluids in Computer Graphics: A State-of-the-Art Report (2018)](https://doi.org/10.1007/s11390-018-1829-0): Organizes the graphics literature on immiscible, miscible, and multi-material fluid simulation by method and interface representation, with clear pointers to the open problems.
 - [Physics-based Fluid Simulation in Computer Graphics: Survey, Research Trends, and Challenges (2024)](https://doi.org/10.1007/s41095-023-0368-y): A broad recent survey of Eulerian, Lagrangian, hybrid, and learning-based fluid simulation in graphics, useful for placing any individual method in the wider landscape.
 - [Multiphysics Simulation Methods in Computer Graphics (2025)](https://doi.org/10.1111/cgf.70082): A Eurographics state-of-the-art report on coupling fluids, solids, and other phenomena in graphics, comparing unified and partitioned approaches to multiphysics simulation.

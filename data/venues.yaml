@@ -86,18 +86,6 @@ venues:
   - Fluid Simulation
   - Rendering
   tier: journal
-- id: applied-ocean-research
-  name: Applied Ocean Research
-  organization: Elsevier
-  areas:
-  - Fluid Simulation
-  tier: journal
-- id: jmse
-  name: Journal of Marine Science and Engineering
-  organization: MDPI
-  areas:
-  - Real-Time Graphics
-  tier: journal
 - id: arxiv
   name: arXiv preprint server
   organization: Cornell University

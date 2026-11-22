@@ -63,18 +63,6 @@ researchers:
     paper_ids:
       - lifted-curls-2023
       - curly-cue-2024
-  - id: andreas-soderstrom
-    name: Andreas Söderström
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - water waves
-      - Lagrangian methods
-      - deforming surfaces
-      - visual effects
-    paper_ids:
-      - wave-curves-2020
   - id: andrew-moffat
     name: Andrew Moffat
     areas:
@@ -136,30 +124,6 @@ researchers:
       - boundary conditions
     paper_ids:
       - fluid-dst-dct-2009
-  - id: benoit-crespin
-    name: Benoît Crespin
-    areas:
-      - Fluid Simulation
-      - Rendering
-    topics:
-      - ocean waves
-      - survey
-      - spectral methods
-      - wave rendering
-    paper_ids:
-      - ocean-simulation-survey-2011
-  - id: berenger-bramas
-    name: Bérenger Bramas
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean simulation
-      - real-time
-      - wave spectra
-      - game engines
-    paper_ids:
-      - arc-blanc-2025
   - id: bernard-querleux
     name: Bernard Querleux
     areas:
@@ -185,18 +149,6 @@ researchers:
     paper_ids:
       - multiple-fluids-star-2018
       - fluid-simulation-survey-2024
-  - id: camille-schreck
-    name: Camille Schreck
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - water waves
-      - boundary element method
-      - fundamental solutions
-      - frequency domain
-    paper_ids:
-      - fundamental-solutions-water-waves-2019
   - id: cem-yuksel
     name: Cem Yuksel
     areas:
@@ -207,10 +159,9 @@ researchers:
     topics:
       - strands
       - real-time
-      - water waves
-      - wave particles
+      - hair simulation
+      - Cosserat rods
     paper_ids:
-      - wave-particles-2007
       - sag-free-hair-initialization-2023
       - physically-guided-hair-interpolation-2024
       - stable-cosserat-rods-2025
@@ -226,7 +177,6 @@ researchers:
       - hybrid particle-grid
     paper_ids:
       - affine-particle-in-cell-2015
-      - ships-splashes-waves-2021
   - id: chenfeng-li
     name: Chenfeng Li
     areas:
@@ -259,41 +209,11 @@ researchers:
       - Physically Based Animation
       - Real-Time Graphics
     topics:
-      - water waves
       - Lagrangian methods
       - real-time
       - fluid-solid coupling
     paper_ids:
       - fluid-articulated-bodies-2010
-      - wavefront-parameter-interpolation-2015
-      - water-surface-wavelets-2018
-      - fundamental-solutions-water-waves-2019
-      - wave-curves-2020
-      - dispersive-shallow-water-2023
-  - id: christian-hafner
-    name: Christian Hafner
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - water waves
-      - boundary element method
-      - fundamental solutions
-      - frequency domain
-    paper_ids:
-      - fundamental-solutions-water-waves-2019
-  - id: christoph-sprenger
-    name: Christoph Sprenger
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - water waves
-      - Lagrangian methods
-      - deforming surfaces
-      - visual effects
-    paper_ids:
-      - wave-curves-2020
   - id: craig-schroeder
     name: Craig Schroeder
     areas:
@@ -318,54 +238,6 @@ researchers:
       - unified solvers
     paper_ids:
       - multiphysics-simulation-star-2025
-  - id: david-algis
-    name: David Algis
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean simulation
-      - real-time
-      - wave spectra
-      - game engines
-    paper_ids:
-      - arc-blanc-2025
-  - id: djamchid-ghazanfarpour
-    name: Djamchid Ghazanfarpour
-    areas:
-      - Fluid Simulation
-      - Rendering
-    topics:
-      - ocean waves
-      - survey
-      - spectral methods
-      - wave rendering
-    paper_ids:
-      - ocean-simulation-survey-2011
-  - id: dominik-l-michels
-    name: Dominik L. Michels
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - FLIP
-      - boundary element method
-      - ocean waves
-      - domain coupling
-    paper_ids:
-      - ships-splashes-waves-2021
-  - id: donald-h-house
-    name: Donald H. House
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - water waves
-      - wave particles
-      - floating objects
-      - height fields
-    paper_ids:
-      - wave-particles-2007
   - id: eitan-grinspun
     name: Eitan Grinspun
     areas:
@@ -378,32 +250,6 @@ researchers:
       - Bishop frame
     paper_ids:
       - discrete-elastic-rods-2008
-  - id: emmanuelle-darles
-    name: Emmanuelle Darles
-    areas:
-      - Fluid Simulation
-      - Rendering
-      - Real-Time Graphics
-    topics:
-      - ocean waves
-      - survey
-      - spectral methods
-      - wave rendering
-    paper_ids:
-      - ocean-simulation-survey-2011
-      - arc-blanc-2025
-  - id: eric-bruneton
-    name: Eric Bruneton
-    areas:
-      - Rendering
-      - Real-Time Graphics
-    topics:
-      - ocean rendering
-      - BRDF
-      - level of detail
-      - wave spectra
-    paper_ids:
-      - ocean-lighting-brdf-2010
   - id: erik-reinhard
     name: Erik Reinhard
     areas:
@@ -428,18 +274,6 @@ researchers:
       - visual effects
     paper_ids:
       - loki-2022
-  - id: evert-lataire
-    name: Evert Lataire
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean waves
-      - Fourier synthesis
-      - wave spectra
-      - maritime simulators
-    paper_ids:
-      - maritime-ocean-wave-synthesis-2024
   - id: fabian-loschner
     name: Fabian Löschner
     areas:
@@ -452,18 +286,6 @@ researchers:
       - unified solvers
     paper_ids:
       - multiphysics-simulation-star-2025
-  - id: fabrice-neyret
-    name: Fabrice Neyret
-    areas:
-      - Rendering
-      - Real-Time Graphics
-    topics:
-      - ocean rendering
-      - BRDF
-      - level of detail
-      - wave spectra
-    paper_ids:
-      - ocean-lighting-brdf-2010
   - id: florence-bertails-descoubes
     name: Florence Bertails-Descoubes
     areas:
@@ -528,18 +350,6 @@ researchers:
       - motion capture
     paper_ids:
       - fluid-articulated-bodies-2010
-  - id: guillaume-delefortrie
-    name: Guillaume Delefortrie
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean waves
-      - Fourier synthesis
-      - wave spectra
-      - maritime simulators
-    paper_ids:
-      - maritime-ocean-wave-synthesis-2024
   - id: haomiao-wu
     name: Haomiao Wu
     areas:
@@ -613,18 +423,6 @@ researchers:
       - helical rest shape
     paper_ids:
       - lifted-curls-2023
-  - id: jean-christophe-gonzato
-    name: Jean-Christophe Gonzato
-    areas:
-      - Fluid Simulation
-      - Rendering
-    topics:
-      - ocean waves
-      - survey
-      - spectral methods
-      - wave rendering
-    paper_ids:
-      - ocean-simulation-survey-2011
   - id: jean-luc-leveque
     name: Jean-Luc Lévêque
     areas:
@@ -637,18 +435,6 @@ researchers:
       - reduced coordinates
     paper_ids:
       - super-helices-2006
-  - id: jeroen-verwilligen
-    name: Jeroen Verwilligen
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean waves
-      - Fourier synthesis
-      - wave spectra
-      - maritime simulators
-    paper_ids:
-      - maritime-ocean-wave-synthesis-2024
   - id: jerry-hsu
     name: Jerry Hsu
     areas:
@@ -676,17 +462,6 @@ researchers:
       - two-way coupling
     paper_ids:
       - two-way-coupled-sph-pls-2008
-  - id: jiajun-li
-    name: Jiajun Li
-    areas:
-      - Rendering
-    topics:
-      - Gaussian splatting
-      - underwater scenes
-      - novel view synthesis
-      - image restoration
-    paper_ids:
-      - aquatic-gs-2024
   - id: jiamin-wang
     name: Jiamin Wang
     areas:
@@ -723,18 +498,6 @@ researchers:
       - machine learning
     paper_ids:
       - fluid-simulation-survey-2024
-  - id: jian-liu
-    name: Jian Liu
-    areas:
-      - Real-Time Graphics
-      - Rendering
-    topics:
-      - ocean waves
-      - level of detail
-      - screen space
-      - spectral filtering
-    paper_ids:
-      - open-sea-adaptive-lod-2024
   - id: jiri-kosinka
     name: Jiří Kosinka
     areas:
@@ -772,30 +535,6 @@ researchers:
       - visual effects
     paper_ids:
       - loki-2022
-  - id: john-johansson
-    name: John Johansson
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - water waves
-      - Lagrangian methods
-      - deforming surfaces
-      - visual effects
-    paper_ids:
-      - wave-curves-2020
-  - id: john-keyser
-    name: John Keyser
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - water waves
-      - wave particles
-      - floating objects
-      - height fields
-    paper_ids:
-      - wave-particles-2007
   - id: jos-stam
     name: Jos Stam
     areas:
@@ -822,29 +561,6 @@ researchers:
       - hybrid particle-grid
     paper_ids:
       - affine-particle-in-cell-2015
-  - id: junzhe-lu
-    name: Junzhe Lu
-    areas:
-      - Rendering
-    topics:
-      - Gaussian splatting
-      - underwater scenes
-      - novel view synthesis
-      - image restoration
-    paper_ids:
-      - aquatic-gs-2024
-  - id: ken-museth
-    name: Ken Museth
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - water waves
-      - Lagrangian methods
-      - deforming surfaces
-      - visual effects
-    paper_ids:
-      - wave-curves-2020
   - id: kui-wu
     name: Kui Wu
     areas:
@@ -874,54 +590,6 @@ researchers:
       - bubbles
     paper_ids:
       - multiflip-2012
-  - id: libo-huang
-    name: Libo Huang
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - FLIP
-      - boundary element method
-      - ocean waves
-      - domain coupling
-    paper_ids:
-      - ships-splashes-waves-2021
-  - id: lilian-aveneau
-    name: Lilian Aveneau
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean simulation
-      - real-time
-      - wave spectra
-      - game engines
-    paper_ids:
-      - arc-blanc-2025
-  - id: luca-donatini
-    name: Luca Donatini
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean waves
-      - Fourier synthesis
-      - wave spectra
-      - maritime simulators
-    paper_ids:
-      - maritime-ocean-wave-synthesis-2024
-  - id: marc-vantorre
-    name: Marc Vantorre
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - ocean waves
-      - Fourier synthesis
-      - wave spectra
-      - maritime simulators
-    paper_ids:
-      - maritime-ocean-wave-synthesis-2024
   - id: marie-paule-cani
     name: Marie-Paule Cani
     areas:
@@ -948,18 +616,6 @@ researchers:
       - motion capture
     paper_ids:
       - fluid-articulated-bodies-2010
-  - id: markus-gross
-    name: Markus Gross
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - shallow water equations
-      - breaking waves
-      - height fields
-      - spray particles
-    paper_ids:
-      - breaking-waves-shallow-water-2007
   - id: mathieu-desbrun
     name: Mathieu Desbrun
     areas:
@@ -978,16 +634,13 @@ researchers:
       - Real-Time Graphics
       - Rendering
     topics:
-      - shallow water equations
-      - breaking waves
-      - height fields
-      - spray particles
+      - position based dynamics
+      - particle fluids
+      - screen-space surface reconstruction
+      - real-time
     paper_ids:
-      - breaking-waves-shallow-water-2007
       - screen-space-meshes-2007
-      - large-bodies-of-water-2010
       - position-based-fluids-2013
-      - water-surface-wavelets-2018
   - id: matthias-teschner
     name: Matthias Teschner
     areas:
@@ -1048,7 +701,6 @@ researchers:
       - GPU
     paper_ids:
       - position-based-fluids-2013
-      - water-surface-wavelets-2018
   - id: ming-c-lin
     name: Ming C. Lin
     areas:
@@ -1085,18 +737,6 @@ researchers:
       - free surface
     paper_ids:
       - practical-animation-liquids-2001
-  - id: nicolas-holzschuch
-    name: Nicolas Holzschuch
-    areas:
-      - Rendering
-      - Real-Time Graphics
-    topics:
-      - ocean rendering
-      - BRDF
-      - level of detail
-      - wave spectra
-    paper_ids:
-      - ocean-lighting-brdf-2010
   - id: nils-thurey
     name: Nils Thürey
     areas:
@@ -1104,12 +744,10 @@ researchers:
       - Real-Time Graphics
       - Physically Based Animation
     topics:
-      - shallow water equations
-      - breaking waves
-      - height fields
-      - spray particles
+      - multiphase fluids
+      - state-of-the-art reports
+      - fluid simulation
     paper_ids:
-      - breaking-waves-shallow-water-2007
       - multiple-fluids-star-2018
   - id: nipun-kwatra
     name: Nipun Kwatra
@@ -1136,19 +774,6 @@ researchers:
       - visual effects
     paper_ids:
       - loki-2022
-  - id: nuttapong-chentanez
-    name: Nuttapong Chentanez
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - shallow water equations
-      - hybrid particle-grid
-      - spray and foam
-      - open boundaries
-    paper_ids:
-      - large-bodies-of-water-2010
-      - water-surface-wavelets-2018
   - id: peter-j-mucha
     name: Peter J. Mucha
     areas:
@@ -1226,17 +851,6 @@ researchers:
       - stick-slip friction
     paper_ids:
       - physical-validation-simulators-2021
-  - id: shaohua-liu
-    name: Shaohua Liu
-    areas:
-      - Rendering
-    topics:
-      - Gaussian splatting
-      - underwater scenes
-      - novel view synthesis
-      - image restoration
-    paper_ids:
-      - aquatic-gs-2024
   - id: sheldon-andrews
     name: Sheldon Andrews
     areas:
@@ -1256,12 +870,10 @@ researchers:
       - Real-Time Graphics
       - Rendering
     topics:
-      - shallow water equations
-      - breaking waves
-      - height fields
-      - spray particles
+      - screen-space surface reconstruction
+      - particle fluids
+      - real-time rendering
     paper_ids:
-      - breaking-waves-shallow-water-2007
       - screen-space-meshes-2007
   - id: sinuo-liu
     name: Sinuo Liu
@@ -1287,20 +899,6 @@ researchers:
       - erosion
     paper_ids:
       - sand-water-heightfield-2023
-  - id: stefan-jeschke
-    name: Stefan Jeschke
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-    topics:
-      - water waves
-      - real-time
-      - wavefronts
-      - interpolation
-    paper_ids:
-      - wavefront-parameter-interpolation-2015
-      - water-surface-wavelets-2018
-      - dispersive-shallow-water-2023
   - id: stefan-rhys-jeske
     name: Stefan Rhys Jeske
     areas:
@@ -1363,20 +961,6 @@ researchers:
     paper_ids:
       - lifted-curls-2023
       - curly-cue-2024
-  - id: tomas-skrivan
-    name: Tomáš Skřivan
-    areas:
-      - Fluid Simulation
-      - Real-Time Graphics
-      - Physically Based Animation
-    topics:
-      - water waves
-      - wavelets
-      - amplitude functions
-      - real-time
-    paper_ids:
-      - water-surface-wavelets-2018
-      - wave-curves-2020
   - id: tongtong-wang
     name: Tongtong Wang
     areas:
@@ -1404,18 +988,6 @@ researchers:
       - stick-slip friction
     paper_ids:
       - physical-validation-simulators-2021
-  - id: xi-duan
-    name: Xi Duan
-    areas:
-      - Real-Time Graphics
-      - Rendering
-    topics:
-      - ocean waves
-      - level of detail
-      - screen space
-      - spectral filtering
-    paper_ids:
-      - open-sea-adaptive-lod-2024
   - id: xiao-zhai
     name: Xiao Zhai
     areas:
@@ -1468,30 +1040,6 @@ researchers:
       - sag-free-hair-initialization-2023
       - sand-water-heightfield-2023
       - physically-guided-hair-interpolation-2024
-  - id: xinjie-wang
-    name: Xinjie Wang
-    areas:
-      - Real-Time Graphics
-      - Rendering
-    topics:
-      - ocean waves
-      - level of detail
-      - screen space
-      - spectral filtering
-    paper_ids:
-      - open-sea-adaptive-lod-2024
-  - id: xinxin-zhang
-    name: Xinxin Zhang
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - FLIP
-      - boundary element method
-      - ocean waves
-      - domain coupling
-    paper_ids:
-      - ships-splashes-waves-2021
   - id: xu-yun-yang
     name: Xu-Yun Yang
     areas:
@@ -1504,18 +1052,6 @@ researchers:
       - interface tracking
     paper_ids:
       - multiple-fluids-star-2018
-  - id: xun-tan
-    name: Xun Tan
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - FLIP
-      - boundary element method
-      - ocean waves
-      - domain coupling
-    paper_ids:
-      - ships-splashes-waves-2021
   - id: yanrui-xu
     name: Yanrui Xu
     areas:
@@ -1552,17 +1088,6 @@ researchers:
       - hybrid particle-grid
     paper_ids:
       - animating-sand-fluid-2005
-  - id: yue-deng
-    name: Yue Deng
-    areas:
-      - Rendering
-    topics:
-      - Gaussian splatting
-      - underwater scenes
-      - novel view synthesis
-      - image restoration
-    paper_ids:
-      - aquatic-gs-2024
   - id: zherong-pan
     name: Zherong Pan
     areas:
@@ -1579,26 +1104,3 @@ researchers:
       - sag-free-hair-initialization-2023
       - sand-water-heightfield-2023
       - physically-guided-hair-interpolation-2024
-  - id: ziyin-qu
-    name: Ziyin Qu
-    areas:
-      - Fluid Simulation
-      - Physically Based Animation
-    topics:
-      - FLIP
-      - boundary element method
-      - ocean waves
-      - domain coupling
-    paper_ids:
-      - ships-splashes-waves-2021
-  - id: zuoya-gu
-    name: Zuoya Gu
-    areas:
-      - Rendering
-    topics:
-      - Gaussian splatting
-      - underwater scenes
-      - novel view synthesis
-      - image restoration
-    paper_ids:
-      - aquatic-gs-2024
