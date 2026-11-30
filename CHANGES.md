@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added the Production Incidents track (empirical studies of cloud incidents and outages), cross-listing `fast-outage-analysis-2021` and `characterizing-cloud-failures-2021`, and added the ESEC/FSE venue.
 - Added ranked full-text search (MiniSearch 7.2.0, vendored): every query word must match, words match as prefixes, small typos are tolerated, and titles, authors, tags, and venues weigh most.
 - Converted the catalog data (`config` and `data/*`) from YAML to JSON and removed the js-yaml and PyYAML dependencies.
 - Made every reading track linkable at `#<track-id>`, with a removable "Linked" chip; Back, Escape, Collapse open, and Clear filters clear the link.
@@ -24,6 +25,14 @@
 
 Paper additions contained in the squashed catalog commit. Dates use
 `YYYY-DD-MM`, followed by the abbreviated commit hash.
+
+## 2026-30-11 - 6f97699
+
+- `what-bugs-cloud-incidents-2019`
+- `fight-production-incidents-2022`
+- `autoarts-2023`
+- `detection-better-than-cure-2023`
+- `oasis-2023`
 
 ## 2026-30-11 - 7bed528
 
