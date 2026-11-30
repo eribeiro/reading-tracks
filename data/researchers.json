@@ -3343,6 +3343,149 @@
       "paper_ids": [
         "bounded-version-vectors-2004"
       ]
+    },
+    {
+      "id": "haopeng-liu",
+      "name": "Haopeng Liu",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "cloud reliability",
+        "software bugs"
+      ],
+      "paper_ids": [
+        "what-bugs-cloud-incidents-2019"
+      ]
+    },
+    {
+      "id": "shan-lu",
+      "name": "Shan Lu",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "software reliability",
+        "concurrency bugs",
+        "cloud incidents"
+      ],
+      "paper_ids": [
+        "what-bugs-cloud-incidents-2019"
+      ]
+    },
+    {
+      "id": "suman-nath",
+      "name": "Suman Nath",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "cloud reliability",
+        "production incidents"
+      ],
+      "paper_ids": [
+        "what-bugs-cloud-incidents-2019",
+        "fight-production-incidents-2022",
+        "autoarts-2023",
+        "detection-better-than-cure-2023"
+      ]
+    },
+    {
+      "id": "supriyo-ghosh",
+      "name": "Supriyo Ghosh",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "production incidents",
+        "AIOps"
+      ],
+      "paper_ids": [
+        "fight-production-incidents-2022",
+        "detection-better-than-cure-2023"
+      ]
+    },
+    {
+      "id": "chetan-bansal",
+      "name": "Chetan Bansal",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "production incidents",
+        "AIOps"
+      ],
+      "paper_ids": [
+        "fight-production-incidents-2022",
+        "autoarts-2023",
+        "detection-better-than-cure-2023"
+      ]
+    },
+    {
+      "id": "pradeep-dogga",
+      "name": "Pradeep Dogga",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "root cause analysis",
+        "production incidents"
+      ],
+      "paper_ids": [
+        "autoarts-2023"
+      ]
+    },
+    {
+      "id": "vaibhav-ganatra",
+      "name": "Vaibhav Ganatra",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "monitoring",
+        "production incidents"
+      ],
+      "paper_ids": [
+        "detection-better-than-cure-2023"
+      ]
+    },
+    {
+      "id": "pengxiang-jin",
+      "name": "Pengxiang Jin",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "outage analysis",
+        "AIOps"
+      ],
+      "paper_ids": [
+        "oasis-2023"
+      ]
+    },
+    {
+      "id": "qingwei-lin",
+      "name": "Qingwei Lin",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "topics": [
+        "AIOps",
+        "outage analysis"
+      ],
+      "paper_ids": [
+        "fast-outage-analysis-2021",
+        "oasis-2023"
+      ]
     }
   ]
 }

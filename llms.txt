@@ -1,6 +1,6 @@
 # ReadingTracks
 
-> Papers, researchers, venues, and reading tracks for a Systems & AI reading club. A hand-curated catalog of 331 papers grouped into 45 reading tracks, with 351 'read A before B' edges.
+> Papers, researchers, venues, and reading tracks for a Systems & AI reading club. A hand-curated catalog of 336 papers grouped into 46 reading tracks, with 355 'read A before B' edges.
 
 The catalog's value is its curation: which papers belong together and what to read first. Edges are conceptual reading-order hints, not a citation graph. Prefer the structured data below over scraping the HTML page.
 
@@ -434,6 +434,8 @@ The catalog's value is its curation: which papers belong together and what to re
 
 - [Characterizing User and Provider Reported Cloud Failures (2021)](https://arxiv.org/abs/2110.12237): Compares three years of user-reported outages (via Down Detector) against providers' own incident reports, exposing how much cloud failure never makes it into an official post-mortem.
 - [Fast Outage Analysis of Large-scale Production Clouds with Service Correlation Mining (2021)](https://doi.org/10.1109/ICSE43902.2021.00085): Mines correlations across a year of Azure production outages to automatically triage which service is the likely root cause, cutting the manual effort that normally bottlenecks incident response.
+- [Detection Is Better Than Cure: A Cloud Incidents Perspective (2023)](https://doi.org/10.1145/3611643.3613898): Studies a year of Microsoft production incidents to find why monitors failed to catch them early, what those detection gaps cost, and which monitoring practices to recommend for different kinds of services.
+- [Assess and Summarize: Improve Outage Understanding with Large Language Models (2023)](https://doi.org/10.1145/3611643.3613891): Studies how Microsoft on-call engineers assess and summarize cloud outages by hand, then presents Oasis, which aggregates related incidents to estimate an outage's impact scope and uses a fine-tuned LLM to write a readable summary.
 
 ### OLTP Architecture
 
@@ -458,6 +460,16 @@ The catalog's value is its curation: which papers belong together and what to re
 - [Implementation of Cluster-wide Logical Clock and Causal Consistency in MongoDB (2019)](https://doi.org/10.1145/3299869.3314049): Describes how MongoDB runs a hybrid logical clock across a sharded cluster, signing cluster time so that clients cannot push it forward, to provide causally consistent sessions.
 - [CockroachDB: The Resilient Geo-Distributed SQL Database (2020)](https://www.cockroachlabs.com/pdf/cockroachdb-the-resilient-geo-distributed-sql-database-sigmod-2020.pdf): Extends the Spanner lineage directly — Raft-replicated, horizontally-scalable SQL with serializable geo-distributed transactions — but without Spanner's specialized TrueTime hardware, using hybrid-logical clocks instead.
 - [Sundial: Fault-tolerant Clock Synchronization for Datacenters (2020)](https://www.usenix.org/conference/osdi20/presentation/li-yuliang): Keeps the clock-uncertainty bound near 100 ns even under link and device failures by detecting failures quickly in hardware and switching to a precomputed backup sync graph, and shows what that buys Spanner.
+
+### Production Incidents
+
+- [What Bugs Cause Production Cloud Incidents? (2019)](https://doi.org/10.1145/3317550.3321438): Studies 112 high-severity Microsoft Azure incidents whose root cause was a software bug, classifying what the bugs were and how the incidents were detected and mitigated, as a check on what bug-finding research overlooks in cloud services.
+- [Characterizing User and Provider Reported Cloud Failures (2021)](https://arxiv.org/abs/2110.12237): Compares three years of user-reported outages (via Down Detector) against providers' own incident reports, exposing how much cloud failure never makes it into an official post-mortem.
+- [Fast Outage Analysis of Large-scale Production Clouds with Service Correlation Mining (2021)](https://doi.org/10.1109/ICSE43902.2021.00085): Mines correlations across a year of Azure production outages to automatically triage which service is the likely root cause, cutting the manual effort that normally bottlenecks incident response.
+- [How to Fight Production Incidents? An Empirical Study on a Large-scale Cloud Service (2022)](https://doi.org/10.1145/3542929.3563482): Studies the postmortems of high-severity Microsoft Teams incidents to explain why they happened, how they were resolved, what slowed detection and mitigation, and which automation or testing would have helped (SoCC 2022 best paper).
+- [AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure (2023)](https://www.usenix.org/conference/atc23/presentation/dogga): Replaces single ad hoc root-cause labels on incident postmortems with a taxonomy of contributing factors built from thousands of Azure incidents, plus a tool that applies the labels automatically so trends can be analyzed across services.
+- [Detection Is Better Than Cure: A Cloud Incidents Perspective (2023)](https://doi.org/10.1145/3611643.3613898): Studies a year of Microsoft production incidents to find why monitors failed to catch them early, what those detection gaps cost, and which monitoring practices to recommend for different kinds of services.
+- [Assess and Summarize: Improve Outage Understanding with Large Language Models (2023)](https://doi.org/10.1145/3611643.3613891): Studies how Microsoft on-call engineers assess and summarize cloud outages by hand, then presents Oasis, which aggregates related incidents to estimate an outage's impact scope and uses a fine-tuned LLM to write a readable summary.
 
 ### Query Execution
 

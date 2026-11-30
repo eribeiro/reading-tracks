@@ -464,6 +464,15 @@
         "Distributed Systems"
       ],
       "tier": "workshop"
+    },
+    {
+      "id": "fse",
+      "name": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)",
+      "organization": "ACM",
+      "areas": [
+        "Infrastructure"
+      ],
+      "tier": "flagship"
     }
   ]
 }

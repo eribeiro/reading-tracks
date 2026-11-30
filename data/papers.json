@@ -523,6 +523,17 @@
     ],
     "observability-and-telemetry": [
       "fast-outage-analysis-2021",
+      "characterizing-cloud-failures-2021",
+      "detection-better-than-cure-2023",
+      "oasis-2023"
+    ],
+    "production-incidents": [
+      "what-bugs-cloud-incidents-2019",
+      "fight-production-incidents-2022",
+      "autoarts-2023",
+      "detection-better-than-cure-2023",
+      "oasis-2023",
+      "fast-outage-analysis-2021",
       "characterizing-cloud-failures-2021"
     ]
   },
@@ -10617,7 +10628,8 @@
       ],
       "type": "current",
       "lineages": [
-        "observability-and-telemetry"
+        "observability-and-telemetry",
+        "production-incidents"
       ],
       "why_read": "Mines correlations across a year of Azure production outages to automatically triage which service is the likely root cause, cutting the manual effort that normally bottlenecks incident response.",
       "difficulty": "intermediate",
@@ -10650,7 +10662,8 @@
       ],
       "type": "current",
       "lineages": [
-        "observability-and-telemetry"
+        "observability-and-telemetry",
+        "production-incidents"
       ],
       "why_read": "Compares three years of user-reported outages (via Down Detector) against providers' own incident reports, exposing how much cloud failure never makes it into an official post-mortem.",
       "difficulty": "intermediate",
@@ -13171,6 +13184,207 @@
       "predecessors": [
         "version-stamps-2002",
         "improving-version-stamps-2007"
+      ],
+      "successors": []
+    },
+    {
+      "id": "what-bugs-cloud-incidents-2019",
+      "title": "What Bugs Cause Production Cloud Incidents?",
+      "year": 2019,
+      "authors": [
+        "Haopeng Liu",
+        "Shan Lu",
+        "Madan Musuvathi",
+        "Suman Nath"
+      ],
+      "venue": "HotOS",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "tags": [
+        "production incidents",
+        "software bugs",
+        "Azure",
+        "empirical study"
+      ],
+      "type": "essential",
+      "lineages": [
+        "production-incidents"
+      ],
+      "why_read": "Studies 112 high-severity Microsoft Azure incidents whose root cause was a software bug, classifying what the bugs were and how the incidents were detected and mitigated, as a check on what bug-finding research overlooks in cloud services.",
+      "difficulty": "introductory",
+      "reading_time_minutes": 30,
+      "links": {
+        "paper": "https://doi.org/10.1145/3317550.3321438"
+      },
+      "predecessors": [],
+      "successors": []
+    },
+    {
+      "id": "fight-production-incidents-2022",
+      "title": "How to Fight Production Incidents? An Empirical Study on a Large-scale Cloud Service",
+      "year": 2022,
+      "authors": [
+        "Supriyo Ghosh",
+        "Manish Shetty",
+        "Chetan Bansal",
+        "Suman Nath"
+      ],
+      "venue": "SoCC",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "tags": [
+        "production incidents",
+        "postmortems",
+        "incident response",
+        "Microsoft Teams",
+        "empirical study"
+      ],
+      "type": "essential",
+      "lineages": [
+        "production-incidents"
+      ],
+      "why_read": "Studies the postmortems of high-severity Microsoft Teams incidents to explain why they happened, how they were resolved, what slowed detection and mitigation, and which automation or testing would have helped (SoCC 2022 best paper).",
+      "difficulty": "introductory",
+      "reading_time_minutes": 50,
+      "links": {
+        "paper": "https://doi.org/10.1145/3542929.3563482"
+      },
+      "predecessors": [
+        "what-bugs-cloud-incidents-2019"
+      ],
+      "successors": []
+    },
+    {
+      "id": "autoarts-2023",
+      "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
+      "year": 2023,
+      "authors": [
+        "Pradeep Dogga",
+        "Chetan Bansal",
+        "Richard Costleigh",
+        "Gopinath Jayagopal",
+        "Suman Nath",
+        "Xuchao Zhang"
+      ],
+      "venue": "USENIX ATC",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "tags": [
+        "root cause analysis",
+        "postmortems",
+        "incident taxonomy",
+        "Azure"
+      ],
+      "type": "current",
+      "lineages": [
+        "production-incidents"
+      ],
+      "why_read": "Replaces single ad hoc root-cause labels on incident postmortems with a taxonomy of contributing factors built from thousands of Azure incidents, plus a tool that applies the labels automatically so trends can be analyzed across services.",
+      "difficulty": "intermediate",
+      "reading_time_minutes": 45,
+      "links": {
+        "paper": "https://www.usenix.org/conference/atc23/presentation/dogga"
+      },
+      "predecessors": [
+        "fight-production-incidents-2022"
+      ],
+      "successors": []
+    },
+    {
+      "id": "detection-better-than-cure-2023",
+      "title": "Detection Is Better Than Cure: A Cloud Incidents Perspective",
+      "year": 2023,
+      "authors": [
+        "Vaibhav Ganatra",
+        "Anjaly Parayil",
+        "Supriyo Ghosh",
+        "Yu Kang",
+        "Minghua Ma",
+        "Chetan Bansal",
+        "Suman Nath",
+        "Jonathan Mace"
+      ],
+      "venue": "FSE",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure"
+      ],
+      "tags": [
+        "monitoring",
+        "incident detection",
+        "production incidents",
+        "empirical study"
+      ],
+      "type": "current",
+      "lineages": [
+        "production-incidents",
+        "observability-and-telemetry"
+      ],
+      "why_read": "Studies a year of Microsoft production incidents to find why monitors failed to catch them early, what those detection gaps cost, and which monitoring practices to recommend for different kinds of services.",
+      "difficulty": "introductory",
+      "reading_time_minutes": 40,
+      "links": {
+        "paper": "https://doi.org/10.1145/3611643.3613898"
+      },
+      "predecessors": [
+        "fight-production-incidents-2022"
+      ],
+      "successors": []
+    },
+    {
+      "id": "oasis-2023",
+      "title": "Assess and Summarize: Improve Outage Understanding with Large Language Models",
+      "year": 2023,
+      "authors": [
+        "Pengxiang Jin",
+        "Shenglin Zhang",
+        "Minghua Ma",
+        "Haozhe Li",
+        "Yu Kang",
+        "Liqun Li",
+        "Yudong Liu",
+        "Bo Qiao",
+        "Chaoyun Zhang",
+        "Pu Zhao",
+        "Shilin He",
+        "Federica Sarro",
+        "Yingnong Dang",
+        "Saravan Rajmohan",
+        "Qingwei Lin",
+        "Dongmei Zhang"
+      ],
+      "venue": "FSE",
+      "areas": [
+        "Distributed Systems",
+        "Infrastructure",
+        "AI"
+      ],
+      "tags": [
+        "outages",
+        "LLM",
+        "summarization",
+        "incident response",
+        "Oasis"
+      ],
+      "type": "current",
+      "lineages": [
+        "production-incidents",
+        "observability-and-telemetry"
+      ],
+      "why_read": "Studies how Microsoft on-call engineers assess and summarize cloud outages by hand, then presents Oasis, which aggregates related incidents to estimate an outage's impact scope and uses a fine-tuned LLM to write a readable summary.",
+      "difficulty": "intermediate",
+      "reading_time_minutes": 45,
+      "links": {
+        "paper": "https://doi.org/10.1145/3611643.3613891"
+      },
+      "predecessors": [
+        "fast-outage-analysis-2021"
       ],
       "successors": []
     }
