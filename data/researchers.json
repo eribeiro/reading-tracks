@@ -2359,7 +2359,11 @@
         "pure-op-based-crdts-2017",
         "delta-state-crdts-2018",
         "crdt-overview-2018",
-        "efficient-sync-crdts-2019"
+        "efficient-sync-crdts-2019",
+        "version-stamps-2002",
+        "bounded-version-vectors-2004",
+        "improving-version-stamps-2007",
+        "interval-tree-clocks-2008"
       ]
     },
     {
@@ -2405,7 +2409,11 @@
         "delta-mutation-crdts-2015",
         "pure-op-based-crdts-2017",
         "delta-state-crdts-2018",
-        "efficient-sync-crdts-2019"
+        "efficient-sync-crdts-2019",
+        "version-stamps-2002",
+        "bounded-version-vectors-2004",
+        "improving-version-stamps-2007",
+        "interval-tree-clocks-2008"
       ]
     },
     {
@@ -2421,7 +2429,10 @@
       "paper_ids": [
         "dotted-version-vectors-2010",
         "dotted-version-vectors-podc-2012",
-        "dvv-sets-2014"
+        "dvv-sets-2014",
+        "version-stamps-2002",
+        "improving-version-stamps-2007",
+        "interval-tree-clocks-2008"
       ]
     },
     {
@@ -3303,6 +3314,34 @@
       ],
       "paper_ids": [
         "elle-2020"
+      ]
+    },
+    {
+      "id": "bernadette-charron-bost",
+      "name": "Bernadette Charron-Bost",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "topics": [
+        "logical clocks",
+        "distributed computing theory"
+      ],
+      "paper_ids": [
+        "logical-clocks-size-1991"
+      ]
+    },
+    {
+      "id": "jose-bacelar-almeida",
+      "name": "José Bacelar Almeida",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "topics": [
+        "version vectors",
+        "formal methods"
+      ],
+      "paper_ids": [
+        "bounded-version-vectors-2004"
       ]
     }
   ]

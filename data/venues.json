@@ -446,6 +446,24 @@
         "Infrastructure"
       ],
       "tier": "magazine"
+    },
+    {
+      "id": "information-processing-letters",
+      "name": "Information Processing Letters",
+      "organization": "Elsevier",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "tier": "journal"
+    },
+    {
+      "id": "otm-workshops",
+      "name": "On the Move to Meaningful Internet Systems (OTM) Workshops",
+      "organization": "Springer",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "tier": "workshop"
     }
   ]
 }

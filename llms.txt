@@ -1,6 +1,6 @@
 # ReadingTracks
 
-> Papers, researchers, venues, and reading tracks for a Systems & AI reading club. A hand-curated catalog of 326 papers grouped into 45 reading tracks, with 344 'read A before B' edges.
+> Papers, researchers, venues, and reading tracks for a Systems & AI reading club. A hand-curated catalog of 331 papers grouped into 45 reading tracks, with 351 'read A before B' edges.
 
 The catalog's value is its curation: which papers belong together and what to read first. Edges are conceptual reading-order hints, not a citation graph. Prefer the structured data below over scraping the HTML page.
 
@@ -72,8 +72,13 @@ The catalog's value is its curation: which papers belong together and what to re
 
 - [Time, Clocks, and the Ordering of Events in a Distributed System (1978)](https://doi.org/10.1145/359545.359563): Shows that in a distributed system with no shared clock, you can still define a consistent 'happens-before' partial order using logical clocks — the foundation nearly every later consistency and consensus protocol builds on.
 - [Detection of Mutual Inconsistency in Distributed Systems (1983)](https://doi.org/10.1109/TSE.1983.236733): Introduces version vectors to detect when replicated copies of a file diverged during a network partition, the mechanism later inherited by Dynamo-style stores.
+- [Concerning the Size of Logical Clocks in Distributed Systems (1991)](https://doi.org/10.1016/0020-0190(91)90055-M): Proves that any logical clock characterizing causality exactly among n processes needs vectors of n entries, the lower bound that explains why vector clocks and version vectors grow with the number of participants.
 - [Session Guarantees for Weakly Consistent Replicated Data (1994)](https://doi.org/10.1109/PDIS.1994.331722): Defines four per-session guarantees (read your writes, monotonic reads, writes follow reads, monotonic writes) that give each client a consistent view of a weakly consistent replicated store without global coordination.
+- [Version Stamps: Decentralized Version Vectors (2002)](https://doi.org/10.1109/ICDCS.2002.1022304): Replaces version vectors' globally unique replica ids with identities that replicas split on fork and merge on join, so causality can be tracked as replicas come and go without any central coordination.
+- [Bounded Version Vectors (2004)](https://doi.org/10.1007/978-3-540-30186-8_8): Shows that version vectors for a fixed set of replicas can be kept in bounded space, replacing ever-growing integer counters with a bounded encoding that still decides how replica histories relate.
 - [Dynamo: Amazon's Highly Available Key-value Store (2007)](https://dl.acm.org/doi/10.1145/1323293.1294281): The seminal paper on Dynamo's architecture — consistent hashing, sloppy quorums, vector clocks, gossip, and availability as an explicit design priority.
+- [Improving on Version Stamps (2007)](https://doi.org/10.1007/978-3-540-76890-6_29): Revisits version stamps with a more compact representation of identities and update history, the short bridge between the original version stamps and interval tree clocks.
+- [Interval Tree Clocks: A Logical Clock for Dynamic Systems (2008)](https://doi.org/10.1007/978-3-540-92221-6_18): Builds a logical clock from fork, event, and join operations over tree-shaped identities and event counters, so its size adapts to the number of live participants and no global ids are ever needed.
 - [Eventually Consistent (2009)](https://doi.org/10.1145/1435417.1435432): A practitioner's tour of the consistency spectrum between strong and eventual, and of the client-side guarantees that make weak consistency usable at Amazon scale.
 - [Dotted Version Vectors: Logical Clocks for Optimistic Replication (2010)](https://arxiv.org/abs/1011.5808): Shows why server-id and client-id version vectors either lose causality or grow without bound, and introduces dotted version vectors as an exact clock sized by the replication degree.
 - [Don't Settle for Eventual: Scalable Causal Consistency for Wide-Area Storage with COPS (2011)](https://doi.org/10.1145/2043556.2043593): Defines causal+ consistency and shows a geo-replicated key-value store can provide it at scale by tracking dependencies explicitly, adding read-only transactions that return a causally consistent snapshot.

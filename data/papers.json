@@ -20,7 +20,12 @@
       "logical-clocks-easy-2016",
       "logical-physical-clocks-2014",
       "session-guarantees-1994",
-      "cops-2011"
+      "cops-2011",
+      "logical-clocks-size-1991",
+      "version-stamps-2002",
+      "bounded-version-vectors-2004",
+      "improving-version-stamps-2007",
+      "interval-tree-clocks-2008"
     ],
     "physical-hybrid-time": [
       "lamport-time-clocks-1978",
@@ -12999,6 +13004,173 @@
       },
       "predecessors": [
         "adya-2000"
+      ],
+      "successors": []
+    },
+    {
+      "id": "logical-clocks-size-1991",
+      "title": "Concerning the Size of Logical Clocks in Distributed Systems",
+      "year": 1991,
+      "authors": [
+        "Bernadette Charron-Bost"
+      ],
+      "venue": "Information Processing Letters",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "tags": [
+        "vector clocks",
+        "causality",
+        "lower bound"
+      ],
+      "type": "foundational",
+      "lineages": [
+        "causality-tracking"
+      ],
+      "why_read": "Proves that any logical clock characterizing causality exactly among n processes needs vectors of n entries, the lower bound that explains why vector clocks and version vectors grow with the number of participants.",
+      "difficulty": "intermediate",
+      "reading_time_minutes": 30,
+      "links": {
+        "paper": "https://doi.org/10.1016/0020-0190(91)90055-M"
+      },
+      "predecessors": [
+        "lamport-time-clocks-1978"
+      ],
+      "successors": []
+    },
+    {
+      "id": "version-stamps-2002",
+      "title": "Version Stamps: Decentralized Version Vectors",
+      "year": 2002,
+      "authors": [
+        "Paulo Sérgio Almeida",
+        "Carlos Baquero",
+        "Victor Fonte"
+      ],
+      "venue": "ICDCS",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "tags": [
+        "version stamps",
+        "version vectors",
+        "causality",
+        "dynamic replicas"
+      ],
+      "type": "foundational",
+      "lineages": [
+        "causality-tracking"
+      ],
+      "why_read": "Replaces version vectors' globally unique replica ids with identities that replicas split on fork and merge on join, so causality can be tracked as replicas come and go without any central coordination.",
+      "difficulty": "advanced",
+      "reading_time_minutes": 60,
+      "links": {
+        "paper": "https://doi.org/10.1109/ICDCS.2002.1022304"
+      },
+      "predecessors": [
+        "mutual-inconsistency-detection-1983",
+        "logical-clocks-size-1991"
+      ],
+      "successors": []
+    },
+    {
+      "id": "bounded-version-vectors-2004",
+      "title": "Bounded Version Vectors",
+      "year": 2004,
+      "authors": [
+        "José Bacelar Almeida",
+        "Paulo Sérgio Almeida",
+        "Carlos Baquero"
+      ],
+      "venue": "DISC",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "tags": [
+        "version vectors",
+        "bounded state",
+        "causality"
+      ],
+      "type": "foundational",
+      "lineages": [
+        "causality-tracking"
+      ],
+      "why_read": "Shows that version vectors for a fixed set of replicas can be kept in bounded space, replacing ever-growing integer counters with a bounded encoding that still decides how replica histories relate.",
+      "difficulty": "advanced",
+      "reading_time_minutes": 60,
+      "links": {
+        "paper": "https://doi.org/10.1007/978-3-540-30186-8_8"
+      },
+      "predecessors": [
+        "mutual-inconsistency-detection-1983"
+      ],
+      "successors": []
+    },
+    {
+      "id": "improving-version-stamps-2007",
+      "title": "Improving on Version Stamps",
+      "year": 2007,
+      "authors": [
+        "Paulo Sérgio Almeida",
+        "Carlos Baquero",
+        "Victor Fonte"
+      ],
+      "venue": "OTM Workshops",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "tags": [
+        "version stamps",
+        "causality",
+        "dynamic replicas"
+      ],
+      "type": "foundational",
+      "lineages": [
+        "causality-tracking"
+      ],
+      "why_read": "Revisits version stamps with a more compact representation of identities and update history, the short bridge between the original version stamps and interval tree clocks.",
+      "difficulty": "intermediate",
+      "reading_time_minutes": 30,
+      "links": {
+        "paper": "https://doi.org/10.1007/978-3-540-76890-6_29"
+      },
+      "predecessors": [
+        "version-stamps-2002"
+      ],
+      "successors": []
+    },
+    {
+      "id": "interval-tree-clocks-2008",
+      "title": "Interval Tree Clocks: A Logical Clock for Dynamic Systems",
+      "year": 2008,
+      "authors": [
+        "Paulo Sérgio Almeida",
+        "Carlos Baquero",
+        "Victor Fonte"
+      ],
+      "venue": "OPODIS",
+      "areas": [
+        "Distributed Systems"
+      ],
+      "tags": [
+        "interval tree clocks",
+        "logical clocks",
+        "causality",
+        "dynamic replicas"
+      ],
+      "type": "foundational",
+      "lineages": [
+        "causality-tracking"
+      ],
+      "why_read": "Builds a logical clock from fork, event, and join operations over tree-shaped identities and event counters, so its size adapts to the number of live participants and no global ids are ever needed.",
+      "difficulty": "intermediate",
+      "reading_time_minutes": 60,
+      "links": {
+        "paper": "https://doi.org/10.1007/978-3-540-92221-6_18"
+      },
+      "predecessors": [
+        "version-stamps-2002",
+        "improving-version-stamps-2007"
       ],
       "successors": []
     }
