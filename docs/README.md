@@ -236,6 +236,25 @@ fields are `organization`, `areas`, and `tier`. This file is intentionally a
 curated list, so a paper may name a venue that has no venue record; the
 validator reports that as a warning rather than an error.
 
+## Search
+
+The search box uses [MiniSearch](https://github.com/lucaong/minisearch)
+(`vendor/minisearch.js`), indexed in the browser when the page loads. Every
+word of the query must match; each word also matches as a prefix (`consens`
+finds "consensus"), and words of four or more characters tolerate small typos
+(`lamprt` finds "Lamport"). Case and accents are ignored.
+
+| View | Fields searched (weight) |
+|---|---|
+| Papers, Bookmarks | `title` (3), `authors` (2), `tags` (1.5), `venue` (1.5), `areas`, track names, `why_read`, `year` (1) |
+| Researchers | `name` (3), `topics`, `areas` (1) |
+| Venues | `name` (3), `id`, `organization`, `tier`, `areas` (1) |
+| Tracks | the track's display name, or any field of any of its papers |
+
+With **No grouping**, paper results are listed best match first; year and
+decade grouping keep their newest-first order. Researchers and venues are
+listed best match first while a query is active.
+
 ## Validate changes
 
 Run the consistency checker after editing any JSON document:

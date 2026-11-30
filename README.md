@@ -40,6 +40,7 @@ Then open `http://localhost:8000/`. **Don't** open `index.html` directly via `fi
 | `data/researchers.json` | Researchers, cross-referenced to their papers. |
 | `data/venues.json` | Conferences/journals, used for the Venues tab and tier/organization metadata. |
 | `app.js` | The whole app — fetches the JSON data + config on load, filters/renders client-side. |
+| `vendor/minisearch.js` | [MiniSearch](https://github.com/lucaong/minisearch) 7.2.0, vendored unmodified (see `vendor/README.md`). Powers the search box: ranked results, prefix matching, and typo tolerance. |
 | `scripts/validate.py` | Consistency checks (duplicate ids, dangling references, required fields). Also runs in CI on every PR. |
 
 Full field-by-field reference: [SCHEMA.md](SCHEMA.md). Contributing a paper via PR: [CONTRIBUTING.md](CONTRIBUTING.md).

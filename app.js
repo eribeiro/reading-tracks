@@ -20,6 +20,48 @@ async function loadJson(path) {
   try { return await r.json(); }
   catch(e) { throw new Error(`Invalid JSON in ${path}: ${e.message}`); }
 }
+// Ranked full-text search (vendor/minisearch.js). Terms are normalized with
+// norm() (lowercase, accents stripped); every word of the query must match
+// (AND), each word also matches as a prefix ("consens" -> consensus), and
+// words of 4+ characters tolerate small typos ("lamprt" -> lamport).
+const SEARCH_OPTIONS={prefix:true, fuzzy:term=>term.length>=4?0.2:0, combineWith:"AND"};
+function makeIndex(docs,fields,boost,extract=(doc,field)=>doc[field]) {
+  const index=new MiniSearch({
+    fields,
+    extractField:(doc,field)=>field==="id"&&!fields.includes("id")?doc.id:joinField(extract(doc,field)),
+    processTerm:term=>norm(term)||null,
+    searchOptions:{...SEARCH_OPTIONS,boost},
+  });
+  index.addAll(docs);
+  return index;
+}
+function joinField(v){return Array.isArray(v)?v.join(" "):v==null?"":String(v);}
+function buildSearchIndexes() {
+  const d=state.data;
+  state.indexes={
+    papers:makeIndex(d.papers,
+      ["title","authors","tags","venue","areas","lineages","why_read","year"],
+      {title:3,authors:2,tags:1.5,venue:1.5},
+      (p,f)=>f==="lineages"?(p.lineages||[]).map(human):p[f]),
+    researchers:makeIndex(d.researchers,["name","topics","areas"],{name:3}),
+    venues:makeIndex(d.venues,["name","id","organization","tier","areas"],{name:3}),
+    tracks:makeIndex(Object.keys(d.lineages).map(id=>({id})),["name"],{},(t)=>human(t.id)),
+  };
+}
+// Scores for the current query, keyed by record id; null when there is no
+// query. Cached per query so a render searches each index at most once.
+const searchCache={query:null,results:{}};
+function searchScores(kind) {
+  const q=state.search.trim();
+  if(!q) return null;
+  if(searchCache.query!==q) { searchCache.query=q; searchCache.results={}; }
+  return searchCache.results[kind]??=new Map(state.indexes[kind].search(q).map(r=>[r.id,r.score]));
+}
+// Best match first while searching; ties (and no query) fall back to `fallback`.
+function byScore(kind,fallback) {
+  const scores=searchScores(kind);
+  return scores?(a,b)=>(scores.get(b.id)-scores.get(a.id))||fallback(a,b):fallback;
+}
 // Eras are declared in config.json as numeric year ranges (inclusive; either
 // end may be omitted for open-ended eras) and derived per paper from `year`
 // at render time, so relabeling/re-bucketing eras never requires touching
@@ -43,6 +85,7 @@ async function init() {
     ]);
     state.config=cfg;
     state.data={papers:pd.papers,paperMap:new Map(pd.papers.map(p=>[p.id,p])),lineages:pd.lineages,metadata:pd.metadata,researchers:rd.researchers,venues:vd.venues};
+    buildSearchIndexes();
     loadProgress(); loadBookmarks();
     applyBranding(); wire(); populate(); render();
     openTrackFromHash();
@@ -220,10 +263,8 @@ function matchPaper(p) {
     const r=state.data.researchers.find(x=>x.id===state.researcher);
     if(!r || !(r.paper_ids||[]).includes(p.id)) return false;
   }
-  if(state.search) {
-    const hay=norm([p.title,p.year,p.venue,...(p.authors||[]),...(p.tags||[]),...(p.areas||[]),...(p.lineages||[]),p.why_read].join(" "));
-    if(!hay.includes(norm(state.search))) return false;
-  }
+  const scores=searchScores("papers");
+  if(scores && !scores.has(p.id)) return false;
   return true;
 }
 function render() {
@@ -263,7 +304,10 @@ function renderBookmarks() {
   renderPaperCollection(items,"bookmarks",empty(message));
 }
 function renderPaperCollection(items,noun,emptyMarkup) {
-  items.sort((a,b)=>b.year-a.year||a.title.localeCompare(b.title));
+  const newestFirst=(a,b)=>b.year-a.year||a.title.localeCompare(b.title);
+  // Without grouping, a search lists the best matches first; year/decade
+  // groups keep their usual newest-first order.
+  items.sort(state.grouping==="none"?byScore("papers",newestFirst):newestFirst);
   const label=items.length===1?noun.slice(0,-1):noun;
   $("resultCount").textContent=`${items.length} ${label}`;
   if(!items.length){$("results").innerHTML=emptyMarkup;return;}
@@ -300,16 +344,18 @@ function bookmarkIcon(bookmarked) {
 function renderResearchers() {
   let xs=state.data.researchers;
   if(state.areas.size) xs=xs.filter(r=>[...state.areas].every(a=>(r.areas||[]).includes(a)));
-  if(state.search) xs=xs.filter(r=>norm([r.name,...(r.areas||[]),...(r.topics||[])].join(" ")).includes(norm(state.search)));
-  xs=xs.sort((a,b)=>a.name.localeCompare(b.name)); $("resultCount").textContent=`${xs.length} researchers`;
+  const scores=searchScores("researchers");
+  if(scores) xs=xs.filter(r=>scores.has(r.id));
+  xs=[...xs].sort(byScore("researchers",(a,b)=>a.name.localeCompare(b.name))); $("resultCount").textContent=`${xs.length} researchers`;
   $("results").innerHTML=xs.length?xs.map(r=>`<article class="card"><h2><button class="link-like" data-researcher="${esc(r.id)}">${esc(r.name)}</button></h2><div class="badges">${(r.areas||[]).map(badge).join("")}</div><p>${esc((r.topics||[]).join(" · "))}</p><div class="meta">${(r.paper_ids||[]).length} related papers</div></article>`).join(""):empty();
   document.querySelectorAll("[data-researcher]").forEach(b=>b.addEventListener("click",()=>jumpToPapersFor("researcher",b.dataset.researcher)));
 }
 function renderVenues() {
   let xs=state.data.venues;
   if(state.areas.size) xs=xs.filter(v=>[...state.areas].every(a=>(v.areas||[]).includes(a)));
-  if(state.search) xs=xs.filter(v=>norm([v.name,v.organization,v.tier,...(v.areas||[])].join(" ")).includes(norm(state.search)));
-  xs=xs.sort((a,b)=>a.name.localeCompare(b.name)); $("resultCount").textContent=`${xs.length} venues`;
+  const scores=searchScores("venues");
+  if(scores) xs=xs.filter(v=>scores.has(v.id));
+  xs=[...xs].sort(byScore("venues",(a,b)=>a.name.localeCompare(b.name))); $("resultCount").textContent=`${xs.length} venues`;
   $("results").innerHTML=xs.length?xs.map(v=>`<article class="card"><h2><button class="link-like" data-venue="${esc(v.id)}">${esc(v.name)}</button></h2><div class="meta">${esc(v.organization)} · ${esc(v.tier)}</div><div class="badges">${(v.areas||[]).map(badge).join("")}</div></article>`).join(""):empty();
   document.querySelectorAll("[data-venue]").forEach(b=>b.addEventListener("click",()=>{
     // venues.json's descriptive `name` doesn't match papers' short venue strings (e.g.
@@ -329,9 +375,9 @@ function renderLineages() {
     const areas=new Set(ids.flatMap(id=>paperById(id)?.areas||[]));
     return [...state.areas].every(area=>areas.has(area));
   });
-  if(state.search) es=es.filter(([n,ids])=>norm([n,...ids.flatMap(id=>{
-    const p=paperById(id); return p?[p.title,p.venue,...(p.authors||[]),...(p.tags||[])]:[];
-  })].join(" ")).includes(norm(state.search)));
+  // A track matches when its name matches the query or any of its papers do.
+  const trackScores=searchScores("tracks"), paperScores=searchScores("papers");
+  if(trackScores) es=es.filter(([n,ids])=>trackScores.has(n)||ids.some(id=>paperScores.has(id)));
   es.sort(trackSort);
   state.visibleTracks=es.map(([name])=>name);
   updateTrackExpansionControls();
