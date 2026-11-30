@@ -108,6 +108,7 @@ papers:
     why_read: Parameterizes mesh patches over a base domain with discrete harmonic maps, the first widely used appearance of the Dirichlet energy as a mapping objective in geometry processing.
     difficulty: intermediate
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/multiresolution-analysis-meshes-1995.webp
     links:
       paper: https://doi.org/10.1145/218380.218440
     predecessors: []
@@ -156,6 +157,7 @@ papers:
     why_read: Introduces the semi-Lagrangian advection and implicit projection scheme that made grid fluid solvers unconditionally stable, the template nearly every later graphics fluid solver starts from.
     difficulty: intermediate
     reading_time_minutes: 75
+    thumbnail: assets/thumbnails/stable-fluids-1999.webp
     links:
       paper: https://doi.org/10.1145/311535.311548
     predecessors: []
@@ -181,6 +183,7 @@ papers:
     why_read: Combines a stable semi-Lagrangian solver with a hybrid level set and particle surface tracker, establishing the practical recipe for animating liquid free surfaces in production.
     difficulty: intermediate
     reading_time_minutes: 75
+    thumbnail: assets/thumbnails/practical-animation-liquids-2001.webp
     links:
       paper: https://doi.org/10.1145/383259.383261
     predecessors:
@@ -208,6 +211,7 @@ papers:
     why_read: Adds vorticity confinement to coarse inviscid grid solvers to restore the small swirling detail that numerical dissipation removes, and pairs the simulation with a photon-mapping renderer for smoke.
     difficulty: intermediate
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/visual-simulation-smoke-2001.webp
     links:
       paper: https://doi.org/10.1145/383259.383260
     predecessors:
@@ -235,6 +239,7 @@ papers:
     why_read: Minimizes the squared violation of the discrete Cauchy-Riemann equations with a free boundary, the standard least-squares conformal energy that later mapping methods build on.
     difficulty: intermediate
     reading_time_minutes: 45
+    thumbnail: assets/thumbnails/least-squares-conformal-maps-2002.webp
     links:
       paper: https://doi.org/10.1145/566654.566590
     predecessors: []
@@ -287,6 +292,7 @@ papers:
     why_read: Reintroduces PIC/FLIP to graphics as a low-dissipation alternative to semi-Lagrangian advection and uses it to model sand as a frictional continuum.
     difficulty: intermediate
     reading_time_minutes: 75
+    thumbnail: assets/thumbnails/animating-sand-fluid-2005.webp
     links:
       paper: https://doi.org/10.1145/1073204.1073298
     predecessors:
@@ -369,6 +375,7 @@ papers:
     why_read: Reconstructs and renders the surface of a particle fluid as a 2D triangle mesh built from a screen-space depth map, avoiding the cost of marching cubes over a 3D grid.
     difficulty: introductory
     reading_time_minutes: 40
+    thumbnail: assets/thumbnails/screen-space-meshes-2007.webp
     links:
       paper: https://matthias-research.github.io/pages/publications/screenSpaceMeshes.pdf
     predecessors: []
@@ -423,6 +430,7 @@ papers:
     why_read: Derives bending and twisting energies for a discrete centerline with a reduced material frame, giving the mechanics most later strand and hair simulators build on.
     difficulty: advanced
     reading_time_minutes: 120
+    thumbnail: assets/thumbnails/discrete-elastic-rods-2008.webp
     links:
       paper: https://doi.org/10.1145/1360612.1360662
     predecessors:
@@ -455,6 +463,7 @@ papers:
     why_read: Couples a grid-based particle level set liquid with SPH so that diffuse spray and foam below grid resolution can exchange mass and momentum with the bulk fluid.
     difficulty: advanced
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/two-way-coupled-sph-pls-2008.webp
     links:
       paper: https://doi.org/10.1109/TVCG.2008.37
     predecessors:
@@ -483,6 +492,7 @@ papers:
     why_read: Aligns opacity layers to the depth of the first occluder so a few GPU passes give smooth self-shadowing for hair and other semi-transparent volumes.
     difficulty: introductory
     reading_time_minutes: 30
+    thumbnail: assets/thumbnails/deep-opacity-maps-2008.webp
     links:
       paper: https://doi.org/10.1111/j.1467-8659.2008.01165.x
     predecessors: []
@@ -511,6 +521,7 @@ papers:
     why_read: Splits multiple scattering in hair into a global transmittance term and a local back-scattering term, reproducing path-traced appearance of light-colored hair at interactive rates.
     difficulty: advanced
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/dual-scattering-hair-2008.webp
     links:
       paper: https://doi.org/10.1145/1360612.1360631
     predecessors:
@@ -538,6 +549,7 @@ papers:
     why_read: Reaches prescribed curvatures by minimizing a convex energy in per-vertex logarithmic scale factors, making discrete conformal equivalence a well-posed optimization.
     difficulty: advanced
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/conformal-equivalence-triangle-meshes-2008.webp
     links:
       paper: https://doi.org/10.1145/1360612.1360676
     predecessors: []
@@ -563,6 +575,7 @@ papers:
     why_read: Replaces the FFT in Stam-style spectral solvers with sine and cosine transforms so that real-time fluids can respect fixed walls instead of periodic boundaries.
     difficulty: intermediate
     reading_time_minutes: 45
+    thumbnail: assets/thumbnails/fluid-dst-dct-2009.webp
     links:
       paper: https://doi.org/10.1145/1507149.1507165
     predecessors:
@@ -591,6 +604,7 @@ papers:
     why_read: Models a hairstyle as a coarse polygonal mesh of hair volume from which strands are generated, turning hairstyling into familiar polygonal modeling and setting up the later hair-mesh simulation and rendering work.
     difficulty: introductory
     reading_time_minutes: 40
+    thumbnail: assets/thumbnails/hair-meshes-2009.webp
     links:
       paper: https://doi.org/10.1145/1618452.1618512
     predecessors: []
@@ -621,6 +635,7 @@ papers:
     why_read: Two-way couples a grid fluid with articulated characters driven by motion capture, producing swimming motion that responds plausibly to the surrounding water.
     difficulty: advanced
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/fluid-articulated-bodies-2010.webp
     links:
       paper: https://doi.org/10.1109/TVCG.2009.66
     predecessors:
@@ -647,6 +662,7 @@ papers:
     why_read: Blends many candidate conformal (Möbius) maps with smooth weights chosen to keep local area distortion low, producing dense correspondences between nearly isometric shapes.
     difficulty: intermediate
     reading_time_minutes: 45
+    thumbnail: assets/thumbnails/blended-intrinsic-maps-2011.webp
     links:
       paper: https://doi.org/10.1145/2010324.1964974
     predecessors: []
@@ -727,6 +743,7 @@ papers:
     why_read: Represents a map as a linear operator between function spaces and solves a least-squares energy over descriptor constraints, regularized to commute with the Laplacian.
     difficulty: intermediate
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/functional-maps-2012.webp
     links:
       paper: https://doi.org/10.1145/2185520.2185526
     predecessors: []
@@ -752,6 +769,7 @@ papers:
     why_read: Enforces SPH density constraints inside a position based dynamics solver, allowing large time steps and stable incompressible liquids at real-time rates.
     difficulty: intermediate
     reading_time_minutes: 40
+    thumbnail: assets/thumbnails/position-based-fluids-2013.webp
     links:
       paper: https://doi.org/10.1145/2461912.2461984
     predecessors:
@@ -781,6 +799,7 @@ papers:
     why_read: Gives each particle a local affine velocity field so particle-grid transfers conserve angular momentum, removing PIC's dissipation without FLIP's noise.
     difficulty: advanced
     reading_time_minutes: 75
+    thumbnail: assets/thumbnails/affine-particle-in-cell-2015.webp
     links:
       paper: https://doi.org/10.1145/2766996
     predecessors:
@@ -806,6 +825,7 @@ papers:
     why_read: Minimizes the symmetric Dirichlet energy with a boundary barrier and a foldover-free line search, the standard way to keep a distortion-minimizing map bijective.
     difficulty: intermediate
     reading_time_minutes: 40
+    thumbnail: assets/thumbnails/bijective-parameterization-free-boundaries-2015.webp
     links:
       paper: https://doi.org/10.1145/2766947
     predecessors: []
@@ -832,6 +852,7 @@ papers:
     why_read: Simulates the coarse hair-mesh volume instead of individual strands and regenerates strands from it, giving full hairstyles real-time dynamics and collisions.
     difficulty: intermediate
     reading_time_minutes: 40
+    thumbnail: assets/thumbnails/real-time-hair-mesh-simulation-2016.webp
     links:
       paper: https://doi.org/10.1145/2856400.2856412
     predecessors:
@@ -911,6 +932,7 @@ papers:
     why_read: Treats a correspondence as a surface in the product space and refines it with kernel density estimates, the same map-as-graph premise that the later minimal-surface work makes explicit.
     difficulty: intermediate
     reading_time_minutes: 40
+    thumbnail: assets/thumbnails/product-manifold-filter-2017.webp
     links:
       paper: https://doi.org/10.1109/CVPR.2017.707
     predecessors: []
@@ -941,6 +963,7 @@ papers:
     why_read: Organizes the graphics literature on immiscible, miscible, and multi-material fluid simulation by method and interface representation, with clear pointers to the open problems.
     difficulty: intermediate
     reading_time_minutes: 90
+    thumbnail: assets/thumbnails/multiple-fluids-star-2018.webp
     links:
       paper: https://doi.org/10.1007/s11390-018-1829-0
     predecessors: []
@@ -997,6 +1020,7 @@ papers:
     why_read: Filters the screen-space depth of a particle fluid only within a narrow depth range, smoothing the liquid surface without blurring across silhouettes, at a small fraction of the cost of mesh reconstruction.
     difficulty: introductory
     reading_time_minutes: 30
+    thumbnail: assets/thumbnails/narrow-range-filter-fluid-rendering-2018.webp
     links:
       paper: https://doi.org/10.1145/3203201
     predecessors:
@@ -1105,6 +1129,7 @@ papers:
     why_read: Refines a small functional map by alternating with pointwise maps at growing spectral resolution, a simple iterative scheme that became a standard post-processing step.
     difficulty: introductory
     reading_time_minutes: 30
+    thumbnail: assets/thumbnails/zoomout-2019.webp
     links:
       paper: https://doi.org/10.1145/3355089.3356524
     predecessors:
@@ -1216,6 +1241,7 @@ papers:
     why_read: Minimizes the convex conformal energy of the 2008 conformal-equivalence paper on an intrinsic Delaunay triangulation that flips as it goes, yielding exact discrete conformal maps for any input mesh.
     difficulty: advanced
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/discrete-conformal-equivalence-polyhedral-2021.webp
     links:
       paper: https://doi.org/10.1145/3450626.3459763
     predecessors:
@@ -1242,6 +1268,7 @@ papers:
     why_read: Tracks the correspondence between an intrinsic triangulation and its input mesh with integer normal coordinates; it minimizes no energy itself but is the machinery later map methods rely on.
     difficulty: advanced
     reading_time_minutes: 50
+    thumbnail: assets/thumbnails/integer-coordinates-intrinsic-2021.webp
     links:
       paper: https://doi.org/10.1145/3478513.3480522
     predecessors:
@@ -1277,6 +1304,7 @@ papers:
     why_read: Describes a production framework that couples fluids, solids, cloth, hair, and other materials under one design, with an account of the engineering decisions behind feature-film simulation.
     difficulty: advanced
     reading_time_minutes: 120
+    thumbnail: assets/thumbnails/loki-2022.webp
     links:
       paper: https://doi.org/10.1145/3528223.3530058
     predecessors:
@@ -1305,6 +1333,7 @@ papers:
     why_read: Solves for rest shapes and material parameters so a deformable object stays in its modeled pose under gravity, the general framework that the later sag-free hair initialization specializes.
     difficulty: advanced
     reading_time_minutes: 50
+    thumbnail: assets/thumbnails/sag-free-deformable-initialization-2022.webp
     links:
       paper: https://doi.org/10.1145/3528223.3530165
     predecessors: []
@@ -1383,6 +1412,7 @@ papers:
     why_read: Solves the product-space elastic matching formulation of Windheuser et al. at scale with a Lagrange dual and primal heuristics, giving geometrically consistent matches with optimality bounds.
     difficulty: advanced
     reading_time_minutes: 45
+    thumbnail: assets/thumbnails/scalable-combinatorial-shape-matching-2022.webp
     links:
       paper: https://doi.org/10.1109/CVPR52688.2022.00052
     predecessors:
@@ -1524,6 +1554,7 @@ papers:
     why_read: Interpolates rendered strands from a small set of simulated guide hairs using physically motivated deformation, avoiding the artifacts of purely geometric interpolation in real-time hair.
     difficulty: intermediate
     reading_time_minutes: 50
+    thumbnail: assets/thumbnails/physically-guided-hair-interpolation-2024.webp
     links:
       paper: https://doi.org/10.1145/3658176
     predecessors:
@@ -1588,6 +1619,7 @@ papers:
     why_read: A broad recent survey of Eulerian, Lagrangian, hybrid, and learning-based fluid simulation in graphics, useful for placing any individual method in the wider landscape.
     difficulty: intermediate
     reading_time_minutes: 180
+    thumbnail: assets/thumbnails/fluid-simulation-survey-2024.webp
     links:
       paper: https://doi.org/10.1007/s41095-023-0368-y
     predecessors:
@@ -1617,6 +1649,7 @@ papers:
     why_read: Minimizes the variational form of implicit Euler one vertex at a time with local Newton steps, giving an unconditionally stable, highly parallel solver whose iteration count can be capped to a fixed budget.
     difficulty: advanced
     reading_time_minutes: 60
+    thumbnail: assets/thumbnails/vertex-block-descent-2024.webp
     links:
       paper: https://doi.org/10.1145/3658179
     predecessors: []
@@ -1677,6 +1710,7 @@ papers:
     why_read: A Eurographics state-of-the-art report on coupling fluids, solids, and other phenomena in graphics, comparing unified and partitioned approaches to multiphysics simulation.
     difficulty: intermediate
     reading_time_minutes: 150
+    thumbnail: assets/thumbnails/multiphysics-simulation-star-2025.webp
     links:
       paper: https://doi.org/10.1111/cgf.70082
     predecessors:
@@ -1763,6 +1797,7 @@ papers:
     why_read: Recasts incompressible SPH as minimizing a variational energy with a second-order implicit descent step, staying stable at very large time steps where position-based and pressure-projection SPH solvers struggle.
     difficulty: advanced
     reading_time_minutes: 45
+    thumbnail: assets/thumbnails/implicit-position-based-fluids-2025.webp
     links:
       paper: https://doi.org/10.1145/3757377.3764005
     predecessors:
@@ -1790,6 +1825,7 @@ papers:
     why_read: Represents a bijection as an implicit surface in the product of two shapes and minimizes its area, an energy bounded by area distortion below and the Dirichlet energy above, so it untangles poor initial maps without barriers or remeshing.
     difficulty: advanced
     reading_time_minutes: 75
+    thumbnail: assets/thumbnails/implicit-minimal-surfaces-correspondence-2026.webp
     links:
       paper: https://doi.org/10.1145/3811368
     predecessors:

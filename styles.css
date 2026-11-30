@@ -233,6 +233,13 @@ input,select,button{ font:inherit; }
 .bookmark-button[aria-pressed="true"]{ color:var(--primary); background:var(--chip-bg); }
 .paper-card.is-bookmarked{ border-left-color:var(--primary); }
 
+/* paper thumbnails: a figure from the paper, shown above the track list */
+.paper-thumb{
+  display:block; width:100%; max-width:288px; height:auto; margin:10px 0;
+  aspect-ratio:16 / 9; object-fit:contain; background:#fff;
+  border:1px solid var(--border); border-radius:6px;
+}
+
 /* guided reading tracks */
 .track-card{ padding:20px; scroll-margin-top:var(--scroll-offset); border-left-color:var(--border); }
 .track-card.track-in-progress{ border-left-color:var(--accent); border-left-width:5px; }

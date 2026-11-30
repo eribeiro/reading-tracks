@@ -36,6 +36,7 @@ Each entry in `papers`:
 | `difficulty` | string | no | Free-form (this dataset uses `introductory`/`intermediate`/`advanced`); shown as a badge on the card, not currently filterable. |
 | `reading_time_minutes` | int | no | Shown as a badge. |
 | `links.paper` | string (URL) | no | The `links` key itself must be present (`links: {}` if empty) — `scripts/validate.py` checks this — but `links.paper` is optional and, if present, must be a syntactically valid `http(s)` URL. |
+| `thumbnail` | string (path) | no | A figure extracted from the paper, shown on the paper card. Must be `assets/thumbnails/<paper-id>.webp` (or `.jpg`/`.png`), and the file must exist — `scripts/validate.py` checks both. Generate it with `scripts/thumbnails.py`. |
 | `predecessors` / `successors` | list of paper ids | no | Conceptual reading-order hints, not a formal citation graph. Both must reference real paper ids. |
 
 **`lineages`** (top-level, sibling of `papers`): a mapping of lineage-key → list of paper ids, many-to-many. A lineage key used in a paper's own `lineages:` list must exist here, and every id inside a lineage's list must be a real paper id — both directions are checked by the validator.

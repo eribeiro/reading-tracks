@@ -250,12 +250,14 @@ function card(p) {
   const link=p.links?.paper?`<a href="${esc(p.links.paper)}" target="_blank" rel="noopener">paper ↗</a>`:"";
   const bookmarked=state.bookmarks.has(p.id);
   const bookmarkLabel=bookmarked?`Remove bookmark from ${p.title}`:`Bookmark ${p.title}`;
-  return `<article class="card paper-card${bookmarked?" is-bookmarked":""}">
+  const thumb=p.thumbnail?`<img class="paper-thumb" src="${esc(p.thumbnail)}" alt="${esc(`Figure from ${p.title}`)}" loading="lazy" decoding="async" width="288" height="162">`:"";
+  return `<article class="card paper-card${bookmarked?" is-bookmarked":""}${thumb?" has-thumb":""}">
     <button class="bookmark-button" type="button" data-paper-bookmark="${esc(p.id)}" aria-pressed="${bookmarked}" aria-label="${esc(bookmarkLabel)}">${bookmarkIcon(bookmarked)}</button>
     <h2>${esc(p.title)}</h2>
     <div class="meta">${p.year} · ${esc(p.venue)} · ${esc((p.authors||[]).join(", "))}</div>
     <div class="badges">${(p.areas||[]).map(badge).join("")}${(p.tags||[]).map(badge).join("")}${badge(decadeOf(p.year))}${badge(p.difficulty)}${badge(`${p.reading_time_minutes} min`)}</div>
     <p>${esc(p.why_read||"")}</p>
+    ${thumb}
     ${(p.lineages||[]).length?`<div class="meta">Tracks: ${(p.lineages||[]).map(human).join(" · ")}</div>`:""}
     ${link}
   </article>`;

@@ -23,6 +23,8 @@ sys.path.insert(0, str(ROOT))
 from scripts.catalog_io import RELATION_NOTE_MAX, RELATION_TYPES  # noqa: E402
 REQUIRED_PAPER_FIELDS = ["id", "title", "year", "venue", "why_read"]
 URL_RE = re.compile(r"^https?://\S+$")
+THUMBNAIL_DIR = "assets/thumbnails/"
+THUMBNAIL_RE = re.compile(r"^assets/thumbnails/[a-z0-9][a-z0-9-]*\.(webp|jpg|png)$")
 
 errors = []
 warnings = []
@@ -76,6 +78,7 @@ def main():
     check_paper_areas(papers, areas)
     check_paper_venues(papers, venue_ids)
     check_links(papers)
+    check_thumbnails(papers)
     check_lineages(lineages, papers, paper_ids)
     check_predecessors_successors(papers, paper_ids)
     check_researcher_paper_ids(researchers, paper_ids)
@@ -109,6 +112,27 @@ def check_required_fields(papers, paper_ids):
         # means no link has been captured yet); only its shape is required.
         if not isinstance(p.get("links"), dict):
             errors.append(f"paper {pid!r}: 'links' must be a mapping (use links: {{}} if none yet)")
+
+
+def check_thumbnails(papers, root=None):
+    # `thumbnail` is optional. When present it must be a repo-relative image
+    # under assets/thumbnails/ named after the paper id, and the file must exist.
+    root = ROOT if root is None else Path(root)
+    for p in papers:
+        thumb = p.get("thumbnail")
+        if thumb is None:
+            continue
+        pid = p.get("id", "<missing id>")
+        if not isinstance(thumb, str) or not THUMBNAIL_RE.match(thumb):
+            errors.append(
+                f"paper {pid!r}: thumbnail {thumb!r} must be a path like "
+                f"{THUMBNAIL_DIR}<paper-id>.webp (webp, jpg, or png)"
+            )
+            continue
+        if Path(thumb).stem != pid:
+            errors.append(f"paper {pid!r}: thumbnail {thumb!r} should be named after the paper id")
+        if not (root / thumb).is_file():
+            errors.append(f"paper {pid!r}: thumbnail file {thumb!r} does not exist")
 
 
 def check_paper_areas(papers, areas):
