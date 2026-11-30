@@ -7,9 +7,9 @@ The catalog's value is its curation: which papers belong together and what to re
 ## Data
 
 - [Graph JSON](https://eribeiro.github.io/reading-tracks/data/edges.json): papers (nodes), reading-order edges, and tracks in one file
-- [Papers YAML](https://eribeiro.github.io/reading-tracks/data/papers.yaml): source of truth for papers and tracks
-- [Researchers YAML](https://eribeiro.github.io/reading-tracks/data/researchers.yaml): researchers and their papers
-- [Venues YAML](https://eribeiro.github.io/reading-tracks/data/venues.yaml): curated venue list
+- [Papers JSON](https://eribeiro.github.io/reading-tracks/data/papers.json): source of truth for papers and tracks
+- [Researchers JSON](https://eribeiro.github.io/reading-tracks/data/researchers.json): researchers and their papers
+- [Venues JSON](https://eribeiro.github.io/reading-tracks/data/venues.json): curated venue list
 - [Site](https://eribeiro.github.io/reading-tracks/): interactive browser with filters and the Tracks view
 
 ## Tracks

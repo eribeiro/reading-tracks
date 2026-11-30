@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the minimum YAML data set needed to run ReadingTracks."""
+"""Create the minimum JSON data set needed to run ReadingTracks."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ import sys
 from pathlib import Path
 
 try:
-    from catalog_io import dump_yaml
+    from catalog_io import dump_json
 except ImportError:  # Support importing as scripts.bootstrap in tests.
-    from scripts.catalog_io import dump_yaml
+    from scripts.catalog_io import dump_json
 
 
 DEFAULTS = {
@@ -18,7 +18,7 @@ DEFAULTS = {
     "tagline": "A curated reading list.",
     "author_name": "Reading group maintainers",
     "author_url": "https://example.com",
-    "footer": "Data kept in YAML and statically loaded in the browser.",
+    "footer": "Data kept in JSON and statically loaded in the browser.",
     "areas": "Computer Science",
     "era_label": "All years",
 }
@@ -40,7 +40,7 @@ def parse_areas(raw: str) -> list[str]:
 
 def build_documents(values: dict[str, str]) -> dict[str, dict]:
     return {
-        "config.yaml": {
+        "config.json": {
             "schema_version": 5,
             "site": {
                 "title": values["title"],
@@ -52,13 +52,13 @@ def build_documents(values: dict[str, str]) -> dict[str, dict]:
             "areas": parse_areas(values["areas"]),
             "eras": {"all-years": {"label": values["era_label"]}},
         },
-        "data/papers.yaml": {
+        "data/papers.json": {
             "metadata": {"notes": "Bootstrapped ReadingTracks catalog."},
             "lineages": {},
             "papers": [],
         },
-        "data/researchers.yaml": {"researchers": []},
-        "data/venues.yaml": {"venues": []},
+        "data/researchers.json": {"researchers": []},
+        "data/venues.json": {"venues": []},
     }
 
 
@@ -93,17 +93,17 @@ def bootstrap(root: Path, documents: dict[str, dict], force: bool = False) -> li
             f"Refusing to overwrite existing files: {names}. Use --force only if this is intentional."
         )
     for relative, document in documents.items():
-        dump_yaml(root / relative, document)
+        dump_json(root / relative, document)
     return targets
 
 
 def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Create config.yaml and the minimum data/*.yaml files for ReadingTracks."
+        description="Create config.json and the minimum data/*.json files for ReadingTracks."
     )
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="Project directory (default: cwd)")
     parser.add_argument("--non-interactive", action="store_true", help="Accept defaults for omitted values")
-    parser.add_argument("--force", action="store_true", help="Overwrite existing YAML files")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing JSON files")
     parser.add_argument("--title")
     parser.add_argument("--tagline")
     parser.add_argument("--author-name")
@@ -125,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     except (FileExistsError, OSError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
-    print("Created ReadingTracks YAML files:")
+    print("Created ReadingTracks JSON files:")
     for path in targets:
         print(f"  {path}")
     print("Next: import a BibTeX file or add papers manually, then run scripts/validate.py.")

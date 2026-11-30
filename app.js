@@ -14,12 +14,13 @@ const BOOKMARKS_KEY="readingtracks.bookmarks.v1";
 // when Back removes the slug we know which journey to close.
 let linkedTrack=null;
 
-async function loadYaml(path) {
+async function loadJson(path) {
   const r = await fetch(path);
   if (!r.ok) throw new Error(`Failed to load ${path}: ${r.status}`);
-  return jsyaml.load(await r.text());
+  try { return await r.json(); }
+  catch(e) { throw new Error(`Invalid JSON in ${path}: ${e.message}`); }
 }
-// Eras are declared in config.yaml as numeric year ranges (inclusive; either
+// Eras are declared in config.json as numeric year ranges (inclusive; either
 // end may be omitted for open-ended eras) and derived per paper from `year`
 // at render time, so relabeling/re-bucketing eras never requires touching
 // paper data.
@@ -35,10 +36,10 @@ async function init() {
   try {
     const data_dir = "data";
     const [cfg,pd,rd,vd] = await Promise.all([
-      loadYaml("config.yaml"),
-      loadYaml(`${data_dir}/papers.yaml`),
-      loadYaml(`${data_dir}/researchers.yaml`),
-      loadYaml(`${data_dir}/venues.yaml`)
+      loadJson("config.json"),
+      loadJson(`${data_dir}/papers.json`),
+      loadJson(`${data_dir}/researchers.json`),
+      loadJson(`${data_dir}/venues.json`)
     ]);
     state.config=cfg;
     state.data={papers:pd.papers,paperMap:new Map(pd.papers.map(p=>[p.id,p])),lineages:pd.lineages,metadata:pd.metadata,researchers:rd.researchers,venues:vd.venues};
@@ -46,7 +47,7 @@ async function init() {
     applyBranding(); wire(); populate(); render();
     openTrackFromHash();
   } catch(e) {
-    $("results").innerHTML=`<div class="empty"><strong>Could not load the YAMLs.</strong><br>${esc(e.message)}<br><br>Serve the folder over HTTP (e.g., python3 -m http.server), not via file://.</div>`;
+    $("results").innerHTML=`<div class="empty"><strong>Could not load the data files.</strong><br>${esc(e.message)}<br><br>Serve the folder over HTTP (e.g., python3 -m http.server), not via file://.</div>`;
     $("resultCount").textContent=`Error - ${e}`;
   }
 }
@@ -311,7 +312,7 @@ function renderVenues() {
   xs=xs.sort((a,b)=>a.name.localeCompare(b.name)); $("resultCount").textContent=`${xs.length} venues`;
   $("results").innerHTML=xs.length?xs.map(v=>`<article class="card"><h2><button class="link-like" data-venue="${esc(v.id)}">${esc(v.name)}</button></h2><div class="meta">${esc(v.organization)} · ${esc(v.tier)}</div><div class="badges">${(v.areas||[]).map(badge).join("")}</div></article>`).join(""):empty();
   document.querySelectorAll("[data-venue]").forEach(b=>b.addEventListener("click",()=>{
-    // venues.yaml's descriptive `name` doesn't match papers' short venue strings (e.g.
+    // venues.json's descriptive `name` doesn't match papers' short venue strings (e.g.
     // "ACM SIGCOMM" vs "SIGCOMM"), but its `id` does once hyphens become spaces (e.g.
     // "usenix-atc" -> "USENIX ATC"). Fall back to the raw id (guaranteed no match) so a
     // venue with no cataloged papers still yields a clean "no results" instead of showing everything.

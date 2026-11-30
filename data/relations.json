@@ -1,0 +1,20 @@
+{
+  "relations": [
+    {
+      "from": "viewstamped-1988",
+      "to": "raft-2014",
+      "type": "simplifies"
+    },
+    {
+      "from": "dynamo-2007",
+      "to": "dynamodb-2022",
+      "type": "supersedes"
+    },
+    {
+      "from": "life-beyond-transactions-2007",
+      "to": "spanner-2012",
+      "type": "contradicts",
+      "order": false
+    }
+  ]
+}

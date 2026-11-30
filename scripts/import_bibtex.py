@@ -10,9 +10,9 @@ from pathlib import Path
 from typing import Iterable
 
 try:
-    from catalog_io import dump_yaml, load_yaml, slugify, unique_slug
+    from catalog_io import dump_json, load_json, slugify, unique_slug
 except ImportError:  # Support importing as scripts.import_bibtex in tests.
-    from scripts.catalog_io import dump_yaml, load_yaml, slugify, unique_slug
+    from scripts.catalog_io import dump_json, load_json, slugify, unique_slug
 
 
 SKIPPED_ENTRY_TYPES = {"comment", "preamble", "string"}
@@ -197,15 +197,15 @@ def keyword_list(raw: str) -> list[str]:
 
 
 def load_catalog(root: Path) -> tuple[dict, dict, dict, dict]:
-    config = load_yaml(root / "config.yaml", {})
-    papers = load_yaml(root / "data/papers.yaml", {"metadata": {}, "lineages": {}, "papers": []})
-    researchers = load_yaml(root / "data/researchers.yaml", {"researchers": []})
-    venues = load_yaml(root / "data/venues.yaml", {"venues": []})
+    config = load_json(root / "config.json", {})
+    papers = load_json(root / "data/papers.json", {"metadata": {}, "lineages": {}, "papers": []})
+    researchers = load_json(root / "data/researchers.json", {"researchers": []})
+    venues = load_json(root / "data/venues.json", {"venues": []})
     for name, document, key, expected in (
-        ("config.yaml", config, "areas", list),
-        ("data/papers.yaml", papers, "papers", list),
-        ("data/researchers.yaml", researchers, "researchers", list),
-        ("data/venues.yaml", venues, "venues", list),
+        ("config.json", config, "areas", list),
+        ("data/papers.json", papers, "papers", list),
+        ("data/researchers.json", researchers, "researchers", list),
+        ("data/venues.json", venues, "venues", list),
     ):
         if not isinstance(document, dict) or not isinstance(document.get(key, []), expected):
             raise ValueError(f"{name} does not have the expected {key!r} structure")
@@ -232,7 +232,7 @@ def import_entries(
         if add_area:
             configured_areas.append(area)
         else:
-            raise ValueError(f"Area {area!r} is not in config.yaml; use --add-area to add it")
+            raise ValueError(f"Area {area!r} is not in config.json; use --add-area to add it")
 
     papers = papers_doc["papers"]
     researchers = researchers_doc["researchers"]
@@ -321,14 +321,14 @@ def import_entries(
 
 def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Merge BibTeX papers, authors, and venues into ReadingTracks YAML files."
+        description="Merge BibTeX papers, authors, and venues into ReadingTracks JSON files."
     )
     parser.add_argument("bibtex", nargs="+", type=Path, help="One or more .bib files")
     parser.add_argument("--root", type=Path, default=Path.cwd(), help="ReadingTracks directory")
     parser.add_argument("--area", help="Area assigned to every imported paper")
-    parser.add_argument("--add-area", action="store_true", help="Add --area to config.yaml when absent")
+    parser.add_argument("--add-area", action="store_true", help="Add --area to config.json when absent")
     parser.add_argument("--type", default="imported", dest="paper_type", help="Paper type label")
-    parser.add_argument("--dry-run", action="store_true", help="Parse and report without writing YAML")
+    parser.add_argument("--dry-run", action="store_true", help="Parse and report without writing JSON")
     return parser
 
 
@@ -351,10 +351,10 @@ def main(argv: list[str] | None = None) -> int:
             add_area=args.add_area,
         )
         if not args.dry_run:
-            dump_yaml(root / "config.yaml", config)
-            dump_yaml(root / "data/papers.yaml", papers)
-            dump_yaml(root / "data/researchers.yaml", researchers)
-            dump_yaml(root / "data/venues.yaml", venues)
+            dump_json(root / "config.json", config)
+            dump_json(root / "data/papers.json", papers)
+            dump_json(root / "data/researchers.json", researchers)
+            dump_json(root / "data/venues.json", venues)
     except (OSError, UnicodeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

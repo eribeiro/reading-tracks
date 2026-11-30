@@ -1,8 +1,8 @@
 # Schema reference
 
-Current schema version: **5** (`config.yaml`'s `schema_version`). All four files are plain YAML, hand-edited, and meant to stay diffable — please don't run a YAML formatter that reorders keys or changes quoting style across a whole file in a content PR.
+Current schema version: **5** (`config.json`'s `schema_version`). All files are plain JSON (2-space indent, non-ASCII characters unescaped, trailing newline — the format `scripts/catalog_io.py`'s `dump_json` writes), hand-edited, and meant to stay diffable — please don't reformat a whole file or reorder keys in a content PR. JSON has no comments, so field guidance lives in this document.
 
-## `config.yaml`
+## `config.json`
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -13,9 +13,9 @@ Current schema version: **5** (`config.yaml`'s `schema_version`). All four files
 | `site.author_url` | string | yes | Href of that link. |
 | `site.footer` | string | yes | Footer text. |
 | `areas` | list of strings | yes | The fixed set of area chips shown in the filter bar. Every paper's `areas` list must only use values from here — `scripts/validate.py` enforces this. |
-| `eras` | mapping | yes | Keys are era ids (kebab-case, used internally only). Each value has `label` (display string), and optional `start`/`end` (inclusive year bounds; omit one side to leave it open-ended). Ranges should be contiguous and non-overlapping — the validator warns/errors otherwise. `decade`/`era` are **derived from a paper's `year`** at render time (see `app.js`'s `eraOf`/`decadeOf`); they are not stored per paper. |
+| `eras` | mapping | yes | Keys are era ids (kebab-case, used internally only). Each value has `label` (display string), and optional `start`/`end` (inclusive year bounds; omit one side to leave it open-ended). Ranges should be contiguous and non-overlapping — the validator warns/errors otherwise. `decade`/`era` are **derived from a paper's `year`** at render time (see `app.js`'s `eraOf`/`decadeOf`); they are not stored per paper. The order of keys in `eras` is the order used everywhere in the UI. |
 
-## `data/papers.yaml`
+## `data/papers.json`
 
 Top-level keys: `metadata` (currently just a free-text `notes` string, informational only), `lineages` (see below), `papers` (the list).
 
@@ -24,11 +24,11 @@ Each entry in `papers`:
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `id` | string | yes | Unique, stable, `kebab-case-year` by convention. |
-| `title` | string | yes | Quote it in YAML if it contains a colon. |
+| `title` | string | yes | |
 | `year` | int | yes | Drives the Year/Decade/Era filters (decade/era are derived, not stored). |
 | `authors` | list of strings | no | Full names, in paper order. |
-| `venue` | string | yes | Short form (e.g. `SOSP`, `VLDB`, `arXiv`) — this is what the Venue filter dropdown is built from. Doesn't need to match `data/venues.yaml` exactly (see below). |
-| `areas` | list of strings | no | Must be a subset of `config.yaml`'s `areas`. |
+| `venue` | string | yes | Short form (e.g. `SOSP`, `VLDB`, `arXiv`) — this is what the Venue filter dropdown is built from. Doesn't need to match `data/venues.json` exactly (see below). |
+| `areas` | list of strings | no | Must be a subset of `config.json`'s `areas`. |
 | `tags` | list of strings | no | Free-form keywords, drive the Tag filter. |
 | `type` | string | no | What kind of reading this is — free-form (this dataset uses `foundational`/`classic`/`essential`/`current`); drives the Type filter dropdown, which is populated dynamically from whatever values are actually in use. |
 | `lineages` | list of strings | no | Keys into the top-level `lineages` map — which reading tracks this paper belongs to. |
@@ -40,7 +40,7 @@ Each entry in `papers`:
 
 **`lineages`** (top-level, sibling of `papers`): a mapping of lineage-key → list of paper ids, many-to-many. A lineage key used in a paper's own `lineages:` list must exist here, and every id inside a lineage's list must be a real paper id — both directions are checked by the validator.
 
-## `data/researchers.yaml`
+## `data/researchers.json`
 
 Top-level key: `researchers` (a list).
 
@@ -48,11 +48,11 @@ Top-level key: `researchers` (a list).
 |---|---|---|---|
 | `id` | string | yes | Unique, stable. |
 | `name` | string | yes | Display name; clicking it in the UI filters Papers to this researcher. |
-| `areas` | list of strings | no | Subset of `config.yaml`'s `areas`. |
+| `areas` | list of strings | no | Subset of `config.json`'s `areas`. |
 | `topics` | list of strings | no | Free-form, shown under the name. |
 | `paper_ids` | list of paper ids | no | The papers this researcher is associated with — this is what actually drives the click-through filter, not name-matching against `authors`. Every id must be a real paper id. |
 
-## `data/venues.yaml`
+## `data/venues.json`
 
 Top-level key: `venues` (a list).
 
@@ -61,12 +61,12 @@ Top-level key: `venues` (a list).
 | `id` | string | yes | Short, lowercase, hyphenated (e.g. `usenix-atc`). **This is what the Venues-tab click-through matches against papers' `venue` strings** (case-insensitively, hyphens treated as spaces) — not the `name` field, which is usually the full descriptive name and rarely matches a paper's short `venue` string verbatim. |
 | `name` | string | yes | Full descriptive name, shown in the Venues tab. |
 | `organization` | string | no | e.g. `ACM`, `USENIX`, `IEEE`. |
-| `areas` | list of strings | no | Subset of `config.yaml`'s `areas`. |
+| `areas` | list of strings | no | Subset of `config.json`'s `areas`. |
 | `tier` | string | no | Free-form (e.g. `flagship`, `major`). |
 
-`data/venues.yaml` is a curated highlights list, not required to be exhaustive — plenty of real, valid paper venues (a specific journal, a PhD thesis, a one-off workshop) legitimately have no entry here. `scripts/validate.py` warns (doesn't error) when a paper's venue has no matching id.
+`data/venues.json` is a curated highlights list, not required to be exhaustive — plenty of real, valid paper venues (a specific journal, a PhD thesis, a one-off workshop) legitimately have no entry here. `scripts/validate.py` warns (doesn't error) when a paper's venue has no matching id.
 
-## `data/relations.yaml`
+## `data/relations.json`
 
 This file is optional. Its top-level key is `relations`, a list. Each entry annotates the reading-order edge `from` → `to`, which may already exist through `predecessors`/`successors`, or adds a new one. The type and note are the curator's judgment. Nothing generates them.
 
@@ -76,7 +76,7 @@ This file is optional. Its top-level key is `relations`, a list. Each entry anno
 | `to` | paper id | yes | The paper being characterized. Read an entry as "`to` *type* `from`". |
 | `type` | string | yes | One of the types below. The list lives in `scripts/catalog_io.py`'s `RELATION_TYPES`. |
 | `note` | string | no | One line, at most 120 characters after whitespace is collapsed. |
-| `order` | bool | no | Defaults to `true`, meaning read `from` before `to`. `false` marks a tension-only link that isn't a prerequisite. It isn't allowed on an edge that `papers.yaml` already declares. |
+| `order` | bool | no | Defaults to `true`, meaning read `from` before `to`. `false` marks a tension-only link that isn't a prerequisite. It isn't allowed on an edge that `papers.json` already declares. |
 
 | `type` | Meaning ("`to` … `from`") |
 |---|---|
@@ -98,7 +98,7 @@ This file is optional. Its top-level key is `relations`, a list. Each entry anno
 
 - **`data/edges.json`** has `format_version` (currently `2`), `schema_version`, `counts` (including a per-relation tally), and:
   - `nodes`: the papers, with `id`, `title`, `year`, `authors`, `venue`, `areas`, `tags`, `type`, `difficulty`, `reading_time_minutes`, `lineages`, `why_read`, and `url` (from `links.paper`). Empty fields are left out.
-  - `edges`: `{from, to, relation, order, note?, declared_in}`. This is the union of every paper's `predecessors` (x → paper) and `successors` (paper → x), deduplicated, merged with `data/relations.yaml`.
+  - `edges`: `{from, to, relation, order, note?, declared_in}`. This is the union of every paper's `predecessors` (x → paper) and `successors` (paper → x), deduplicated, merged with `data/relations.json`.
     - `relation` is `read_before` for untyped edges, or the curated type.
     - `order` is `false` only for tension-only relations.
     - `declared_in` lists the sources (`predecessors`, `successors`, `relations`).

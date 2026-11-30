@@ -1,22 +1,17 @@
 #!/usr/bin/env python3
-"""Consistency checks for config.yaml + data/*.yaml.
+"""Consistency checks for config.json + data/*.json.
 
 Run before opening a PR:
     python3 scripts/validate.py
 
-No network calls, no schema-framework dependency (just PyYAML) — this is
+No network calls and no dependencies beyond the standard library — this is
 meant to run in a few hundred milliseconds, in CI, on every PR that touches
-data/** or config.yaml.
+data/** or config.json.
 """
+import json
 import sys
 import re
 from pathlib import Path
-
-try:
-    import yaml
-except ImportError:
-    print("ERROR: PyYAML is required. Install with: pip install pyyaml")
-    sys.exit(2)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -28,25 +23,25 @@ errors = []
 warnings = []
 
 
-def load_yaml(relpath):
-    path = ROOT / relpath
+def load_json(relpath, root=None):
+    path = (ROOT if root is None else Path(root)) / relpath
     if not path.exists():
         errors.append(f"{relpath}: file not found")
         return None
     try:
         with open(path, encoding="utf-8") as f:
-            return yaml.safe_load(f)
-    except yaml.YAMLError as e:
-        errors.append(f"{relpath}: invalid YAML — {e}")
+            return json.load(f)
+    except json.JSONDecodeError as e:
+        errors.append(f"{relpath}: invalid JSON — {e.msg} (line {e.lineno}, column {e.colno})")
         return None
 
 
 def main():
-    config = load_yaml("config.yaml")
-    papers_doc = load_yaml("data/papers.yaml")
-    researchers_doc = load_yaml("data/researchers.yaml")
-    venues_doc = load_yaml("data/venues.yaml")
-    relations_doc = load_yaml("data/relations.yaml") if (ROOT / "data/relations.yaml").exists() else {}
+    config = load_json("config.json")
+    papers_doc = load_json("data/papers.json")
+    researchers_doc = load_json("data/researchers.json")
+    venues_doc = load_json("data/venues.json")
+    relations_doc = load_json("data/relations.json") if (ROOT / "data/relations.json").exists() else {}
 
     if errors:
         report()
@@ -55,7 +50,7 @@ def main():
     schema_version = config.get("schema_version")
     if schema_version != 5:
         errors.append(
-            f"config.yaml: unrecognized schema_version {schema_version!r} "
+            f"config.json: unrecognized schema_version {schema_version!r} "
             "(this validator understands schema_version 5)"
         )
 
@@ -117,15 +112,15 @@ def check_paper_areas(papers, areas):
         for a in p.get("areas") or []:
             if a not in areas:
                 errors.append(
-                    f"paper {pid!r}: area {a!r} is not in config.yaml's areas list "
-                    "(typo, or config.yaml needs updating)"
+                    f"paper {pid!r}: area {a!r} is not in config.json's areas list "
+                    "(typo, or config.json needs updating)"
                 )
 
 
 def _norm_venue(s):
     # app.js matches a clicked venue card to papers the same way: compare the
     # venue's short `id` (hyphens -> spaces) against a paper's `venue` string,
-    # case-insensitively. venues.yaml's descriptive `name` (e.g. "ACM SIGCOMM")
+    # case-insensitively. venues.json's descriptive `name` (e.g. "ACM SIGCOMM")
     # essentially never matches papers' short venue strings (e.g. "SIGCOMM"),
     # so checking against `name` here would false-positive on nearly every paper.
     return s.upper().replace("-", " ")
@@ -138,7 +133,7 @@ def check_paper_venues(papers, venue_ids):
         v = p.get("venue")
         if v and _norm_venue(v) not in normalized_ids:
             warnings.append(
-                f"paper {pid!r}: venue {v!r} has no matching id in data/venues.yaml "
+                f"paper {pid!r}: venue {v!r} has no matching id in data/venues.json "
                 "(fine for a one-off venue like a journal or thesis, but consider adding it "
                 "if it's a recurring conference)"
             )
@@ -201,12 +196,12 @@ def check_relations(relations, papers, paper_ids):
     order_edges = set(declared)
     seen = set()
     for i, r in enumerate(relations):
-        where = f"data/relations.yaml entry {i + 1}"
+        where = f"data/relations.json entry {i + 1}"
         if not isinstance(r, dict):
             errors.append(f"{where}: expected a mapping, got {r!r}")
             continue
         a, b, rtype = r.get("from"), r.get("to"), r.get("type")
-        where = f"data/relations.yaml {a!r} -> {b!r}"
+        where = f"data/relations.json {a!r} -> {b!r}"
         for field, ref in (("from", a), ("to", b)):
             if ref not in paper_ids:
                 errors.append(f"{where}: {field} references unknown paper id {ref!r}")
@@ -223,7 +218,7 @@ def check_relations(relations, papers, paper_ids):
         if not isinstance(order, bool):
             errors.append(f"{where}: order must be true or false")
         elif not order and (a, b) in declared:
-            errors.append(f"{where}: order: false, but papers.yaml already declares {a!r} as read-before {b!r}")
+            errors.append(f"{where}: order: false, but papers.json already declares {a!r} as read-before {b!r}")
         unknown = set(r) - {"from", "to", "type", "note", "order"}
         if unknown:
             errors.append(f"{where}: unknown field(s) {', '.join(sorted(unknown))}")
@@ -277,7 +272,7 @@ def check_era_ranges(eras):
         start = e.get("start")
         end = e.get("end")
         if start is not None and end is not None and start > end:
-            errors.append(f"config.yaml era {key!r}: start ({start}) is after end ({end})")
+            errors.append(f"config.json era {key!r}: start ({start}) is after end ({end})")
         spans.append((start if start is not None else float("-inf"), end if end is not None else float("inf"), key))
     spans.sort()
     for (_, prev_end, prev_key), (next_start, _, next_key) in zip(spans, spans[1:]):
@@ -286,10 +281,10 @@ def check_era_ranges(eras):
         if next_start == float("-inf"):
             continue
         if next_start <= prev_end:
-            errors.append(f"config.yaml eras {prev_key!r} and {next_key!r} overlap")
+            errors.append(f"config.json eras {prev_key!r} and {next_key!r} overlap")
         elif next_start > prev_end + 1:
             warnings.append(
-                f"config.yaml eras {prev_key!r} (ends {prev_end}) and {next_key!r} "
+                f"config.json eras {prev_key!r} (ends {prev_end}) and {next_key!r} "
                 f"(starts {next_start}) leave a gap — years in between won't match any era"
             )
 

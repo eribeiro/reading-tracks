@@ -1,8 +1,7 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
-
-import yaml
 
 from scripts.bootstrap import DEFAULTS, bootstrap, build_documents
 from scripts.import_bibtex import import_entries, load_catalog, parse_bibtex
@@ -31,8 +30,8 @@ class BootstrapTests(unittest.TestCase):
             root = Path(directory)
             targets = bootstrap(root, build_documents(dict(DEFAULTS)))
             self.assertEqual(len(targets), 4)
-            config = yaml.safe_load((root / "config.yaml").read_text())
-            papers = yaml.safe_load((root / "data/papers.yaml").read_text())
+            config = json.loads((root / "config.json").read_text())
+            papers = json.loads((root / "data/papers.json").read_text())
             self.assertEqual(config["schema_version"], 5)
             self.assertEqual(config["areas"], ["Computer Science"])
             self.assertEqual(papers["papers"], [])

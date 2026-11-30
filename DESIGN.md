@@ -4,12 +4,12 @@ Status: working notes, November 2026. Nothing here is committed to yet.
 
 ## Where things stand
 
-- `data/papers.yaml` holds 280 papers and 42 tracks. Its `predecessors`/`successors`
+- `data/papers.json` holds 280 papers and 42 tracks. Its `predecessors`/`successors`
   lists give 282 untyped "read A before B" edges.
 - 90 papers have no incoming edge, including `spanner-2012` and `chain-replication-2004`.
   The lists are also lopsided: 154 edges appear only in `predecessors` and 46 only in
   `successors`.
-- `data/relations.yaml` adds curated types (`builds_on`, `simplifies`, `supersedes`,
+- `data/relations.json` adds curated types (`builds_on`, `simplifies`, `supersedes`,
   `refines`, `contradicts`), notes, and `order: false` for links that mark a tension
   rather than a prerequisite. It has 3 entries so far, all without notes.
 - `scripts/export.py` merges both sources into `data/edges.json` (format v2) and
@@ -59,7 +59,7 @@ reviewed by a person.
 
 ### Option 3: A review queue instead of writing
 
-- Proposals go into `relations.yaml` with `status: draft`.
+- Proposals go into `relations.json` with `status: draft`.
 - Review them in impact order: first papers that sit in many tracks, then edges that
   fill gaps such as papers with no prerequisites.
 - Each decision is a single keystroke: accept, reject or edit. Store rejections
@@ -98,18 +98,24 @@ reviewed by a person.
 
 Combine Options 1–4, and pilot on one track before doing the whole catalog.
 
-1. Extend the `relations.yaml` schema with these optional fields:
+1. Extend the `relations.json` schema with these optional fields:
 
-   ```yaml
-   - from: viewstamped-1988
-     to: raft-2014
-     type: simplifies
-     note: Same protocol shape as VR, re-explained for understandability.
-     status: reviewed          # curated | reviewed | draft | rejected (default: curated)
-     source: citation+llm      # manual | citation | citation+llm | syllabus
-     confidence: 0.8           # 0..1, machine proposals only
-     evidence: "...the citing sentence..."
+   ```json
+   {
+     "from": "viewstamped-1988",
+     "to": "raft-2014",
+     "type": "simplifies",
+     "note": "Same protocol shape as VR, re-explained for understandability.",
+     "status": "reviewed",
+     "source": "citation+llm",
+     "confidence": 0.8,
+     "evidence": "...the citing sentence..."
+   }
    ```
+
+   - `status`: `curated` | `reviewed` | `draft` | `rejected` (default: `curated`)
+   - `source`: `manual` | `citation` | `citation+llm` | `syllabus`
+   - `confidence`: 0..1, machine proposals only
 
    The validator currently rejects unknown fields, so it needs to learn the new ones.
    `export.py` would leave `rejected` entries out of `edges.json`.
@@ -174,7 +180,7 @@ Ordered roughly by value for the effort.
 |---|---|---|
 | `get_track(track)` | A track's papers sorted by a topological order of its reading-order edges, falling back to year. Includes each paper's `why_read` and the edges inside the track. | `tracks[].papers` lists members, not an order; the tool has to compute one. Pair it with a `list_tracks()` tool, or fold that in. |
 | `what_next(paper, already_read)` | Successors of a paper, with each edge's relation and note. | This is `get_prerequisites` in reverse. It's cheap. |
-| `get_tensions(paper)` | `contradicts` and `refines` links in either direction, including `order: false` edges. | This is the content readers can't get from Google Scholar. It's only useful once `relations.yaml` has some of these. |
+| `get_tensions(paper)` | `contradicts` and `refines` links in either direction, including `order: false` edges. | This is the content readers can't get from Google Scholar. It's only useful once `relations.json` has some of these. |
 | `plan_path(goal, already_read, weeks)` | Prerequisites of the goal paper, minus what the reader has read, in topological order, grouped into weeks by `reading_time_minutes`. | This is the "plan 4 weeks to understand Spanner" demo, and it needs the prerequisite gaps filled first. The roast's warning applies: for a catalog of about 100 well-known papers, a hand-written guide may do better. |
 | `get_progress()` / `mark_read(paper)` | Read and write the progress the page already stores in localStorage under `readingtracks.progress.v1` (a JSON array of paper ids). | Use the existing key so the page and the agent agree. `app.js` keeps progress in memory (`state.completed`), so `mark_read` needs a small hook in `app.js` to update the page; `storage` events don't fire in the tab that wrote the value. This is the first tool that changes state, so label it in its description. |
 | `highlight_path(papers)` | Have the page show a path: switch to the Tracks or Papers view, filter to those ids, and scroll. | This is UI control rather than data, so it needs an entry point in `app.js`, such as `window.readingTracks.showPapers(ids)`. It's the most visible demo and the most tightly coupled to the page. |
