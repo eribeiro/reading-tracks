@@ -242,13 +242,16 @@ The search box uses [MiniSearch](https://github.com/lucaong/minisearch)
 (`vendor/minisearch.js`), indexed in the browser when the page loads. Every
 word of the query must match; each word also matches as a prefix (`consens`
 finds "consensus"), and words of four or more characters tolerate small typos
-(`lamprt` finds "Lamport"). Case and accents are ignored.
+(`lamprt` finds "Lamport"). Case and accents are ignored. Words joined by
+`-`, `/`, `.`, `'`, `&`, or `+` (`I/O`, `LSM-tree`, `C++`) are indexed whole and
+by their parts; typed with the joiner they are matched whole, so `I/O` finds the
+`I/O` tag rather than every word starting with "i" or "o".
 
 | View | Fields searched (weight) |
 |---|---|
 | Papers, Bookmarks | `title` (3), `authors` (2), `tags` (1.5), `venue` (1.5), `areas`, track names, `why_read`, `year` (1) |
-| Researchers | `name` (3), `topics`, `areas` (1) |
-| Venues | `name` (3), `id`, `organization`, `tier`, `areas` (1) |
+| Researchers | `name` (3), `topics`, `areas` (1), tags of their papers (0.5) |
+| Venues | `name` (3), `id`, `organization`, `tier`, `areas` (1), tags of papers published there (0.5) |
 | Tracks | the track's display name, or any field of any of its papers |
 
 With **No grouping**, paper results are listed best match first; year and

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Search now matches tags with punctuation whole (`I/O`, `LSM-tree`, `C++`), and finds researchers and venues by the tags of their papers.
 - Added the Production Incidents track (empirical studies of cloud incidents and outages), cross-listing `fast-outage-analysis-2021` and `characterizing-cloud-failures-2021`, and added the ESEC/FSE venue.
 - Added ranked full-text search (MiniSearch 7.2.0, vendored): every query word must match, words match as prefixes, small typos are tolerated, and titles, authors, tags, and venues weigh most.
 - Converted the catalog data (`config` and `data/*`) from YAML to JSON and removed the js-yaml and PyYAML dependencies.

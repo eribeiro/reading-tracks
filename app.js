@@ -24,17 +24,39 @@ async function loadJson(path) {
 // norm() (lowercase, accents stripped); every word of the query must match
 // (AND), each word also matches as a prefix ("consens" -> consensus), and
 // words of 4+ characters tolerate small typos ("lamprt" -> lamport).
-const SEARCH_OPTIONS={prefix:true, fuzzy:term=>term.length>=4?0.2:0, combineWith:"AND"};
+//
+// Words joined by - / . ' & + ("I/O", "LSM-tree", "C++", "TLA+") are indexed
+// both whole and as their parts, and a query word containing a joiner is
+// searched whole. So the tag "I/O" is found by "I/O" without degrading into
+// the one-letter prefixes "i" and "o", while "lsm tree" still matches by parts.
+const SEARCH_WORD=/[\p{L}\p{N}]+(?:[-/.'’&+][\p{L}\p{N}]+)*\+*/gu;
+function indexTokens(text) {
+  const out=[];
+  for (const [word] of String(text).matchAll(SEARCH_WORD)) {
+    const parts=word.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    out.push(...parts);
+    if(parts.length!==1||parts[0]!==word) out.push(word);
+  }
+  return out;
+}
+function queryTokens(text){return [...String(text).matchAll(SEARCH_WORD)].map(([word])=>word);}
+const SEARCH_OPTIONS={prefix:true, fuzzy:term=>term.length>=4?0.2:0, combineWith:"AND", tokenize:queryTokens};
 function makeIndex(docs,fields,boost,extract=(doc,field)=>doc[field]) {
   const index=new MiniSearch({
     fields,
     extractField:(doc,field)=>field==="id"&&!fields.includes("id")?doc.id:joinField(extract(doc,field)),
+    tokenize:indexTokens,
     processTerm:term=>norm(term)||null,
     searchOptions:{...SEARCH_OPTIONS,boost},
   });
   index.addAll(docs);
   return index;
 }
+function tagsOf(papers){return [...new Set(papers.flatMap(p=>p.tags||[]))];}
+// venues.json's descriptive `name` doesn't match papers' short venue strings (e.g.
+// "ACM SIGCOMM" vs "SIGCOMM"), but its `id` does once hyphens become spaces (e.g.
+// "usenix-atc" -> "USENIX ATC").
+function venueKey(s){return String(s).toUpperCase().replace(/-/g," ");}
 function joinField(v){return Array.isArray(v)?v.join(" "):v==null?"":String(v);}
 function buildSearchIndexes() {
   const d=state.data;
@@ -43,8 +65,12 @@ function buildSearchIndexes() {
       ["title","authors","tags","venue","areas","lineages","why_read","year"],
       {title:3,authors:2,tags:1.5,venue:1.5},
       (p,f)=>f==="lineages"?(p.lineages||[]).map(human):p[f]),
-    researchers:makeIndex(d.researchers,["name","topics","areas"],{name:3}),
-    venues:makeIndex(d.venues,["name","id","organization","tier","areas"],{name:3}),
+    // Researchers and venues have no tags of their own; they are searchable
+    // by the tags of their papers, weighted low so names still rank first.
+    researchers:makeIndex(d.researchers,["name","topics","areas","tags"],{name:3,tags:0.5},
+      (r,f)=>f==="tags"?tagsOf((r.paper_ids||[]).map(paperById).filter(Boolean)):r[f]),
+    venues:makeIndex(d.venues,["name","id","organization","tier","areas","tags"],{name:3,tags:0.5},
+      (v,f)=>f==="tags"?tagsOf(d.papers.filter(p=>venueKey(p.venue)===venueKey(v.id))):v[f]),
     tracks:makeIndex(Object.keys(d.lineages).map(id=>({id})),["name"],{},(t)=>human(t.id)),
   };
 }
@@ -358,13 +384,11 @@ function renderVenues() {
   xs=[...xs].sort(byScore("venues",(a,b)=>a.name.localeCompare(b.name))); $("resultCount").textContent=`${xs.length} venues`;
   $("results").innerHTML=xs.length?xs.map(v=>`<article class="card"><h2><button class="link-like" data-venue="${esc(v.id)}">${esc(v.name)}</button></h2><div class="meta">${esc(v.organization)} · ${esc(v.tier)}</div><div class="badges">${(v.areas||[]).map(badge).join("")}</div></article>`).join(""):empty();
   document.querySelectorAll("[data-venue]").forEach(b=>b.addEventListener("click",()=>{
-    // venues.json's descriptive `name` doesn't match papers' short venue strings (e.g.
-    // "ACM SIGCOMM" vs "SIGCOMM"), but its `id` does once hyphens become spaces (e.g.
-    // "usenix-atc" -> "USENIX ATC"). Fall back to the raw id (guaranteed no match) so a
-    // venue with no cataloged papers still yields a clean "no results" instead of showing everything.
-    const norm2=s=>s.toUpperCase().replace(/-/g," ");
+    // Match the venue id to papers' venue strings (see venueKey). Fall back to the raw id
+    // (guaranteed no match) so a venue with no cataloged papers still yields a clean
+    // "no results" instead of showing everything.
     const vid=b.dataset.venue;
-    const match=[...new Set(state.data.papers.map(p=>p.venue))].find(v=>norm2(v)===norm2(vid));
+    const match=[...new Set(state.data.papers.map(p=>p.venue))].find(v=>venueKey(v)===venueKey(vid));
     jumpToPapersFor("venue",match||vid);
   }));
 }
