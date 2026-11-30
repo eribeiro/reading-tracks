@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added ranked full-text search (MiniSearch 7.2.0, vendored): every query word must match, words match as prefixes, small typos are tolerated, and titles, authors, tags, and venues weigh most.
+- Converted the catalog data (`config` and `data/*`) from YAML to JSON and removed the js-yaml and PyYAML dependencies.
+- Made every reading track linkable at `#<track-id>`, with a removable "Linked" chip; Back, Escape, Collapse open, and Clear filters clear the link.
+- Added the Information Processing Letters and OTM Workshops venues.
 - Cross-listed `percolator-2010` and `cockroachdb-2020` under Distributed Transactions, and added the ACM TODS and Communications of the ACM venues.
 - Added the Replicated Data Types track (CRDTs and collaborative editing), cross-listing `eventually-consistent-2009`.
 - Added the Physical Hybrid Time track (TrueTime, hybrid logical clocks, and clock synchronization), cross-listing `lamport-time-clocks-1978`, `spanner-2012`, `logical-physical-clocks-2014`, `spanner-truetime-cap-2017`, and `cockroachdb-2020`; also added `logical-physical-clocks-2014` to Causality Tracking.
@@ -20,6 +24,14 @@
 
 Paper additions contained in the squashed catalog commit. Dates use
 `YYYY-DD-MM`, followed by the abbreviated commit hash.
+
+## 2026-30-11 - 7bed528
+
+- `logical-clocks-size-1991`
+- `version-stamps-2002`
+- `bounded-version-vectors-2004`
+- `improving-version-stamps-2007`
+- `interval-tree-clocks-2008`
 
 ## 2026-20-11 - 4e58e99
 
