@@ -10,6 +10,9 @@ const norm = v => (v ?? "").toString().normalize("NFD").replace(/\p{Diacritic}/g
 let resultsSummaryVisible=true;
 const PROGRESS_KEY="readingtracks.progress.v1";
 const BOOKMARKS_KEY="readingtracks.bookmarks.v1";
+// The track whose slug is in the URL (#<slug>), or null. Remembered so that
+// when Back removes the slug we know which journey to close.
+let linkedTrack=null;
 
 async function loadYaml(path) {
   const r = await fetch(path);
@@ -41,6 +44,7 @@ async function init() {
     state.data={papers:pd.papers,paperMap:new Map(pd.papers.map(p=>[p.id,p])),lineages:pd.lineages,metadata:pd.metadata,researchers:rd.researchers,venues:vd.venues};
     loadProgress(); loadBookmarks();
     applyBranding(); wire(); populate(); render();
+    openTrackFromHash();
   } catch(e) {
     $("results").innerHTML=`<div class="empty"><strong>Could not load the YAMLs.</strong><br>${esc(e.message)}<br><br>Serve the folder over HTTP (e.g., python3 -m http.server), not via file://.</div>`;
     $("resultCount").textContent=`Error - ${e}`;
@@ -65,8 +69,17 @@ function wire() {
     $(id).addEventListener("change",e=>{state[id]=e.target.value;render();});
   $("trackSorting").addEventListener("change",e=>{state.trackSorting=e.target.value;render();});
   document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
-    state.view=b.dataset.view; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b)); render();
+    state.view=b.dataset.view; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));
+    if(state.view!=="lineages") clearTrackLink();
+    render();
   }));
+  window.addEventListener("hashchange",onHashChange);
+  // Re-clicking a link to the track already in the URL fires no hashchange,
+  // so route it here to still scroll to (and open) the track.
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a[data-track-link]");
+    if(a && a.hash===location.hash) { e.preventDefault(); openTrackFromHash(); }
+  });
   $("clearFilters").addEventListener("click", clearFilters);
   $("clearProgress").addEventListener("click",()=>{
     if(!state.completed.size) return;
@@ -81,7 +94,19 @@ function wire() {
   });
   $("collapseAllTracks").addEventListener("click",()=>{
     state.visibleTracks.forEach(name=>state.expandedTracks.delete(name));
-    render();
+    clearTrackLink(); render();
+  });
+  $("linkedTrack").addEventListener("click",e=>{
+    if(!e.target.closest("[data-unlink-track]")) return;
+    closeLinkedTrack();
+    requestAnimationFrame(()=>$("resultsSummary").focus({preventScroll:true}));
+  });
+  $("results").addEventListener("keydown",e=>{
+    if(e.key!=="Escape" || !linkedTrack) return;
+    if(!e.target.closest(`#${CSS.escape(trackDomId(linkedTrack))}`)) return;
+    const name=linkedTrack;
+    closeLinkedTrack();
+    requestAnimationFrame(()=>document.querySelector(`[data-track-toggle="${CSS.escape(name)}"]`)?.focus());
   });
   $("results").addEventListener("click",e=>{
     const bookmark=e.target.closest("[data-paper-bookmark]");
@@ -106,6 +131,10 @@ function wire() {
     if(toggle) {
       const name=toggle.dataset.trackToggle;
       state.expandedTracks.has(name)?state.expandedTracks.delete(name):state.expandedTracks.add(name);
+      // Keep the URL pointing at the track whose journey was just opened, and
+      // drop it when that track is closed. replaceState fires no hashchange.
+      if(state.expandedTracks.has(name)) setTrackLink(name);
+      else if(linkedTrack===name) clearTrackLink();
       render();
       requestAnimationFrame(()=>document.querySelector(`[data-track-toggle="${CSS.escape(name)}"]`)?.focus());
       return;
@@ -132,7 +161,11 @@ function wire() {
     updateScrollOffset();
     updateBackToResults();
   });
-  backToResults.addEventListener("click",()=>{
+  backToResults.addEventListener("click",e=>{
+    // Scroll without navigating to #resultsSummary, which would drop the
+    // track slug from the URL (and, via hashchange, close the linked track).
+    e.preventDefault();
+    summary.scrollIntoView({block:"start"});
     requestAnimationFrame(()=>summary.focus({preventScroll:true}));
   });
   updateScrollOffset();
@@ -162,7 +195,7 @@ function resetFilters() {
   for(const id of ["year","decade","era","lineage","venue","type","tag"]) $(id).value="";
   document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
 }
-function clearFilters() { resetFilters(); render(); }
+function clearFilters() { resetFilters(); clearTrackLink(); render(); }
 function switchToPapersView() {
   state.view="papers";
   document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view==="papers"));
@@ -323,14 +356,57 @@ function updateTrackExpansionControls() {
 function trackNavLink([name,ids]) {
   const s=trackStats(ids), title=human(name);
   if(s.complete===s.ps.length) {
-    return `<a class="track-nav-link is-complete" href="#${trackAnchor(name)}" aria-label="${esc(`${title}, all ${s.ps.length} papers completed`)}"><span>${esc(title)}</span><span class="track-nav-status" aria-hidden="true">✓</span></a>`;
+    return `<a class="track-nav-link is-complete" href="#${trackSlug(name)}" data-track-link aria-label="${esc(`${title}, all ${s.ps.length} papers completed`)}"><span>${esc(title)}</span><span class="track-nav-status" aria-hidden="true">✓</span></a>`;
   }
   if(s.complete) {
-    return `<a class="track-nav-link is-progress" href="#${trackAnchor(name)}" aria-label="${esc(`${title}, ${s.complete} of ${s.ps.length} papers completed`)}"><span>${esc(title)}</span><span class="track-nav-status" aria-hidden="true">${s.complete}/${s.ps.length}</span></a>`;
+    return `<a class="track-nav-link is-progress" href="#${trackSlug(name)}" data-track-link aria-label="${esc(`${title}, ${s.complete} of ${s.ps.length} papers completed`)}"><span>${esc(title)}</span><span class="track-nav-status" aria-hidden="true">${s.complete}/${s.ps.length}</span></a>`;
   }
-  return `<a class="track-nav-link" href="#${trackAnchor(name)}">${esc(title)}</a>`;
+  return `<a class="track-nav-link" href="#${trackSlug(name)}" data-track-link>${esc(title)}</a>`;
 }
-function trackAnchor(name){return `track-${String(name).replace(/[^a-zA-Z0-9_-]/g,"-")}`;}
+// A track's URL fragment: its id lowercased, with runs of other characters
+// collapsed to single dashes (batch-to-Dataflow -> #batch-to-dataflow). The
+// card's DOM id is prefixed so a slug can never collide with a page element id.
+function trackSlug(name){return String(name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+function trackDomId(name){return `track-${trackSlug(name)}`;}
+function trackFromHash() {
+  if(!state.data) return null;
+  let slug;
+  try { slug=decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch { return null; }
+  if(!slug) return null;
+  return Object.keys(state.data.lineages).find(name=>trackSlug(name)===slug)||null;
+}
+// URL updates below use replaceState, which adds no history entry and fires
+// no hashchange; only title/nav link clicks push a history entry.
+function setTrackLink(name) {
+  history.replaceState(null,"",`#${trackSlug(name)}`);
+  linkedTrack=name;
+}
+function clearTrackLink() {
+  if(trackFromHash()) history.replaceState(null,"",location.pathname+location.search);
+  linkedTrack=null;
+}
+function closeLinkedTrack() {
+  if(!linkedTrack) return;
+  state.expandedTracks.delete(linkedTrack);
+  clearTrackLink(); render();
+}
+function onHashChange() {
+  if(trackFromHash()) { openTrackFromHash(); return; }
+  // Back (or an edited URL) removed the slug: close that journey too, so the
+  // page matches the URL.
+  if(linkedTrack) { state.expandedTracks.delete(linkedTrack); linkedTrack=null; render(); }
+}
+function openTrackFromHash() {
+  const name=trackFromHash();
+  if(!name) return;
+  linkedTrack=name;
+  state.view="lineages";
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view==="lineages"));
+  state.expandedTracks.add(name);
+  render();
+  if(!state.visibleTracks.includes(name)) { resetFilters(); render(); }
+  requestAnimationFrame(()=>document.getElementById(trackDomId(name))?.scrollIntoView({block:"start"}));
+}
 function paperById(id){return state.data.paperMap.get(id);}
 function trackPapers(ids){return ids.map(paperById).filter(Boolean);}
 function trackStats(ids) {
@@ -361,10 +437,10 @@ function trackCard([name,ids]) {
   const progressLabel=`${s.complete} of ${s.ps.length} papers completed`;
   const areas=s.areas.slice(0,4).map(badge).join("")+(s.areas.length>4?badge(`+${s.areas.length-4}`):"");
   const progressClass=s.complete===s.ps.length?" track-complete":s.complete?" track-in-progress":"";
-  return `<article id="${trackAnchor(name)}" class="card track-card${progressClass}">
+  return `<article id="${trackDomId(name)}" class="card track-card${progressClass}">
     <div class="track-card-header">
       <div>
-        <h2>${esc(human(name))}</h2>
+        <h2><a class="track-permalink" href="#${trackSlug(name)}" data-track-link title="Link to this track">${esc(human(name))}</a></h2>
         <div class="track-facts">${s.ps.length} papers <span aria-hidden="true">·</span> ${esc(years)} <span aria-hidden="true">·</span> ${esc(formatDuration(s.total))}</div>
         <div class="badges track-areas" aria-label="Areas">${areas}</div>
       </div>
@@ -438,6 +514,9 @@ function active() {
   }
   if(state.search) ps.push(`“${state.search}”`);
   $("activeSummary").textContent=ps.length?`· ${ps.join(" · ")}`:"";
+  const chip=$("linkedTrack"), showChip=state.view==="lineages" && !!linkedTrack;
+  chip.hidden=!showChip;
+  chip.innerHTML=showChip?`<a class="linked-track-label" href="#${trackSlug(linkedTrack)}" data-track-link title="Scroll to this track">Linked: ${esc(human(linkedTrack))}</a><button type="button" class="linked-track-remove" data-unlink-track aria-label="${esc(`Remove link to ${human(linkedTrack)} and close it`)}" title="Remove link"><span aria-hidden="true">✕</span></button>`:"";
 }
 function human(s){return String(s).replaceAll("-"," ").replace(/\b\w/g,c=>c.toUpperCase()).replace(/\b(Ai|Ml|Mlops|Oltp|Olap|Llm)\b/g,s=>({Ai:"AI",Ml:"ML",Mlops:"MLOps",Oltp:"OLTP",Olap:"OLAP",Llm:"LLM"})[s]);}
 function badge(s){return `<span class="badge">${esc(s)}</span>`;}

@@ -152,11 +152,27 @@ def check_links(papers):
             errors.append(f"paper {pid!r}: links.paper is not a syntactically valid http(s) URL: {url!r}")
 
 
+def track_slug(name):
+    # Mirrors trackSlug() in app.js.
+    return re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-")
+
+
 def check_lineages(lineages, papers, paper_ids):
     for name, ids in lineages.items():
         for pid in ids or []:
             if pid not in paper_ids:
                 errors.append(f"lineage {name!r} references unknown paper id {pid!r}")
+    # Each track is linkable at #<slug>; two ids that slug the same would
+    # make one of them unreachable.
+    slugs = {}
+    for name in lineages:
+        slug = track_slug(name)
+        if not slug:
+            errors.append(f"lineage {name!r}: id has no letters or digits to form a URL slug")
+        elif slug in slugs:
+            errors.append(f"lineage {name!r}: URL slug {slug!r} collides with lineage {slugs[slug]!r}")
+        else:
+            slugs[slug] = name
     lineage_keys = set(lineages.keys())
     for p in papers:
         pid = p.get("id", "<missing id>")
